@@ -7,3 +7,10 @@ D003,ITP,2022-03-07,2020-12-31,2021-03-12,USD/CAD,1213.0,179.6,179.6,47.7,,,,,16
 D004,ABST,2023-05-10,2022-06-30,2022-08-23,USD,197.3,18.0,39.8,1.8,4.0,34.0,265.9,11.3,63.7,51.1,8.58,,,,https://www.sec.gov/Archives/edgar/data/1071058/000107105822000056/absolute_pressreleasexq4an.htm
 D005,QFOR,2023-11-10,2022-12-31,2023-03-01,USD/CAD,56.1,-33.6,-32.2,0.8,,,0,,21.5,40.2,4.45,,34.1,,https://www.businesswire.com/news/home/20230301005363/en
 EOF
+[ -n "$(tail -c1 data/deal_financials.csv)" ] && echo >> data/deal_financials.csv
+cat >> data/deal_financials.csv << 'EOF'
+D006,MAGT,2023-01-19,2021-12-31,2022-03-10,USD/CAD,70.3,13.8,17.7,1.1,0.9,15.7,1.8,6.8,118.1,40.7,38.34,,,,https://www.businesswire.com/news/home/20220310005189/en/Magnet-Forensics-Announces-2021-Fourth-Quarter-and-Year-End-Results
+D007,NBLY,2023-10-02,2023-03-25,2023-06-08,CAD,749.1,54.7,49.7,9.0,21.5,19.3,229.0,87.4,22.9,44.7,12.12,,50.2,,https://newswire.ca/news-releases/neighbourly-announces-strong-fourth-quarter-and-full-year-results-829267531.html
+D008,DNTL,2025-09-25,2024-12-31,2025-03-21,CAD,1545.1,,194.2,,26.8,,,,79.5,189.6,8.27,,,,https://www.businesswire.com/news/home/20250321552127/en/Dentalcorp-Reports-Fourth-Quarter-and-Full-Year-2024-Results-Declares-Inaugural-Dividend
+D009,GDI,2025-12-22,2024-12-31,2025-03-04,CAD,2555,124,136,20,39,77,383,57,14,23.5,29.28,,38.5,,https://uploads4.craft.co/uploads/unified_record/source/document/2136712/48a488e8d8a0d049.pdf
+EOF
