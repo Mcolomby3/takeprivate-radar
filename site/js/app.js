@@ -16,6 +16,7 @@ const day = (iso) => (iso ? new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDat
 const month = (iso) => (iso ? new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("en-CA", { year: "numeric", month: "short" }) : "–");
 const shortName = (n) => String(n || "").replace(/,? (Inc\.?|Corporation|Corp\.?|Ltd\.?|Limited|Holdings|Group|Company|Co\.)$/i, "").replace(/,? (Inc\.?|Corporation|Ltd\.?)$/i, "");
 const swatch = (b) => `<span class="swatch" style="background:${BUYER_VAR[b] || "var(--ink-3)"}"></span>`;
+const companyHash = (t) => "#company-" + String(t).replace(/\./g, "--");
 const buyerTag = (b) => (b ? `<span class="buyer">${swatch(b)}${esc(BUYER_LABEL[b] || b)}</span>` : "–");
 
 /* ---------- tooltip ---------- */
@@ -68,15 +69,16 @@ function setNav(key) {
   document.querySelectorAll("nav a").forEach((a) => { if (a.dataset.nav === key) a.setAttribute("aria-current", "page"); });
 }
 function route() {
-  const parts = (location.hash.slice(1) || "/").split("/").filter(Boolean);
-  const v = parts[0] || "radar";
+  const h = location.hash.slice(1);
+  const v = h.startsWith("company-") ? "company" : (h || "radar");
+  const parts = [v, h.startsWith("company-") ? h.slice(8).replace(/--/g, ".") : ""];
   tip.hidden = true; slots = []; onResize = null;
   if (v === "radar") { setNav("radar"); viewRadar(); document.title = "TakePrivate Radar: which TSX companies could a buyer take private?"; }
-  else if (v === "company") { setNav("radar"); viewCompany(decodeURIComponent(parts[1] || "")); }
+  else if (v === "company") { setNav("radar"); viewCompany(parts[1]); }
   else if (v === "deals") { setNav("deals"); viewDeals(); document.title = "Canadian take-private deals, 2016–2026 | TakePrivate Radar"; }
   else if (v === "findings") { setNav("findings"); viewFindings(); document.title = "Findings | TakePrivate Radar"; }
   else if (v === "method") { setNav("method"); viewMethod(); document.title = "Method and limits | TakePrivate Radar"; }
-  else { $main.innerHTML = `<p class="error">There's no page at this address. <a href="#/">Go to the radar</a>.</p>`; }
+  else { $main.innerHTML = `<p class="error">There's no page at this address. <a href="#">Go to the radar</a>.</p>`; }
   drawSlots();
 }
 addEventListener("hashchange", () => { route(); scrollTo(0, 0); $main.focus({ preventScroll: true }); });
@@ -143,8 +145,8 @@ function viewRadar() {
   </section>`;
   drawSlots();
   const svg = $main.querySelector(".radar-wrap .chart-slot");
-  svg.addEventListener("click", (e) => { const t = e.target.closest("[data-ticker]"); if (t) location.hash = `#/company/${encodeURIComponent(t.dataset.ticker)}`; });
-  svg.addEventListener("keydown", (e) => { const t = e.target.closest("[data-ticker]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = `#/company/${encodeURIComponent(t.dataset.ticker)}`; } });
+  svg.addEventListener("click", (e) => { const t = e.target.closest("[data-ticker]"); if (t) location.hash = companyHash(t.dataset.ticker); });
+  svg.addEventListener("keydown", (e) => { const t = e.target.closest("[data-ticker]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = companyHash(t.dataset.ticker); } });
   const bind = (id, key, ev = "change") => $main.querySelector(id).addEventListener(ev, (e) => { tableState[key] = e.target.value; renderRows(); });
   bind("#f-q", "q", "input"); bind("#f-sector", "sector"); bind("#f-buyer", "buyer"); bind("#f-size", "size");
   $main.querySelectorAll("th button").forEach((b) => b.addEventListener("click", () => {
@@ -154,7 +156,7 @@ function viewRadar() {
   }));
   $main.querySelector("#rank-table tbody").addEventListener("click", (e) => {
     const tr = e.target.closest("tr[data-ticker]");
-    if (tr && !e.target.closest("a")) location.hash = `#/company/${encodeURIComponent(tr.dataset.ticker)}`;
+    if (tr && !e.target.closest("a")) location.hash = companyHash(tr.dataset.ticker);
   });
   renderRows();
 }
@@ -168,7 +170,7 @@ function renderRows() {
   $main.querySelectorAll("th button").forEach((b) => b.toggleAttribute("aria-sort", false) || (b.dataset.k === t.sort && b.setAttribute("aria-sort", t.dir > 0 ? "ascending" : "descending")));
   const body = rows.map((c) => `<tr class="row-link" data-ticker="${esc(c.ticker)}">
     <td class="num">${c.rank}</td>
-    <td class="co"><a href="#/company/${encodeURIComponent(c.ticker)}">${esc(c.short)}</a><span class="tick">${esc(c.ticker)}</span></td>
+    <td class="co"><a href="${companyHash(c.ticker)}">${esc(c.short)}</a><span class="tick">${esc(c.ticker)}</span></td>
     <td>${esc(c.sector)}</td>
     <td class="num">${scoreStack(c)}</td>
     <td class="num">${c.req_growth_pe >= 0.6 ? "over 60%" : pct(c.req_growth_pe, 1)}</td>
@@ -184,7 +186,7 @@ function excludedBlock() {
   if (!ex.length) return "";
   return `<details class="data"><summary>${ex.length} companies passed the data checks but are not ranked</summary>
   <div class="table-scroll" style="margin-top:8px"><table><thead><tr><th>Company</th><th>Why not ranked</th></tr></thead><tbody>
-  ${ex.map((c) => `<tr><td class="co"><a href="#/company/${encodeURIComponent(c.ticker)}">${esc(c.short)}</a><span class="tick">${esc(c.ticker)}</span></td><td style="white-space:normal">${esc(c.excluded_reason)}</td></tr>`).join("")}
+  ${ex.map((c) => `<tr><td class="co"><a href="${companyHash(c.ticker)}">${esc(c.short)}</a><span class="tick">${esc(c.ticker)}</span></td><td style="white-space:normal">${esc(c.excluded_reason)}</td></tr>`).join("")}
   </tbody></table></div></details>
   <p class="note">A further ${S.meta.n_universe - S.meta.n_in_model} Composite members are left out before scoring: banks, insurers, asset managers and REITs (a buyout model doesn't fit them), companies with negative EBITDA, and companies whose statement EBITDA disagrees with their trailing EBITDA by more than half, which usually means the business changed after its last annual report.</p>`;
 }
@@ -192,11 +194,11 @@ function excludedBlock() {
 /* ---------- company page ---------- */
 function viewCompany(ticker) {
   const c = S.all.find((x) => x.ticker === ticker);
-  if (!c) { $main.innerHTML = `<p class="error">${esc(ticker)} isn't in the radar's universe. <a href="#/">Back to the ranking</a>.</p>`; return; }
+  if (!c) { $main.innerHTML = `<p class="error">${esc(ticker)} isn't in the radar's universe. <a href="#">Back to the ranking</a>.</p>`; return; }
   document.title = `${c.short} (${c.ticker}) | TakePrivate Radar`;
   const fc = c.fin_currency, conv = c.price / c.price_fin;
   const ind = c.industry && c.industry !== c.sector ? String(c.industry).replace(new RegExp("^" + c.sector + "\\s*-\\s*"), "") : "";
-  const head = `<p class="crumbs"><a href="#/">Radar</a> / ${esc(c.ticker)}</p>
+  const head = `<p class="crumbs"><a href="#">Radar</a> / ${esc(c.ticker)}</p>
   <div class="co-head"><div><h1>${esc(c.name)}</h1>
     <p class="co-sub">${esc(c.ticker)} on the TSX. ${esc(c.sector)}${ind ? ` (${esc(ind.toLowerCase())})` : ""}. ${money(c.price)} at the close on ${day(c.price_date)}.</p></div>
     ${ok(c.score) ? `<div class="bigscore"><b>${c.score.toFixed(0)}</b><span>Rank ${c.rank} of ${S.ranked.length}</span></div>` : ""}</div>`;
