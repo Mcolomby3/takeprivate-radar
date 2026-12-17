@@ -1,1 +1,2 @@
 deal_id,ticker,snapshot_date,fiscal_period_end,filing_date,currency,revenue_m,ebitda_m,operating_cash_flow_m,capex_m,lease_principal_m,fcf_m,total_debt_m,lease_liabilities_m,cash_m,shares_out_m,share_price_snapshot,price_52w_high,insider_pct,analyst_count,source_url
+D001,NVEI,2024-03-15,2023-12-31,2024-03-05,USD,1189.9,254.9,263.0,55.1,5.7,202.2,1248.3,12.3,170.4,139.4,21.76,,54.6,,https://www.sec.gov/Archives/edgar/data/1765159/000176515924000007/nvei-20231231.htm
