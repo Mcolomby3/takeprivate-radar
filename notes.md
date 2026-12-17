@@ -143,7 +143,6 @@ things easier or harder.
 the deal as a financial-buyer announcement even if a strategic buyer  
 later wins.
 
-cat >> [notes.md](http://notes.md) << 'EOF'
 
 ## Data rules (v1)
 
@@ -165,4 +164,3 @@ cat >> [notes.md](http://notes.md) << 'EOF'
 
 - Blank = not found. Never guess.
 
-EOF
