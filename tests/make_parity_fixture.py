@@ -9,7 +9,8 @@ kd = radar["meta"]["credit"]["cost_of_debt"]
 cases = []
 for c in cos:
     co = lbo.Company(ebitda=c["ebitda_m"], capex=c["capex_m"], net_debt=c["net_debt_m"], shares=c["shares_m"],
-                     price=c["price_fin"], lease_principal=c["lease_principal_est_m"], growth=0.03)
+                     price=c["price_fin"], lease_principal=c["lease_principal_est_m"], growth=0.03,
+                     exit_cap=c["exit_cap"])
     for a in ("PE", "Pension", "Infrastructure"):
         b = lbo.Buyer.from_archetype(a)
         typical = c["typical_offer_price_fin"]

@@ -32,7 +32,8 @@ export function runPath(co, b, price, kd, g) {
     if (lev > maxLev) maxLev = lev;
     if (cov < minCov) minCov = cov;
   }
-  const exitMultiple = b.exit_mode === "market" ? (co.price * co.shares + co.net_debt) / co.ebitda : entryEv / co.ebitda;
+  const exitMultiple = b.exit_mode === "market" ? (co.price * co.shares + co.net_debt) / co.ebitda
+    : Math.min(entryEv / co.ebitda, co.exit_cap ?? Infinity);
   const exitEquity = Math.max(exitMultiple * e - d, 0);
   const irr = exitEquity > 0 ? Math.pow(exitEquity / equity0, 1 / hold) - 1 : -1;
   return { irr, debt0, equity0, entryEv, exitMultiple, exitEbitda: e, exitDebt: d, maxLeverage: maxLev, minCoverage: minCov };

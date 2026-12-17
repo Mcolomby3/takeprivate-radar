@@ -23,6 +23,7 @@ class Company:
     price: float               # current or undisturbed price, financial currency
     lease_principal: float = 0.0
     growth: float = 0.03       # base-case annual EBITDA growth
+    exit_cap: float = None     # optional ceiling on the exit EV/EBITDA multiple
 
     @property
     def market_ev(self):
@@ -104,6 +105,9 @@ def project(co, buyer, price, cost_of_debt, growth_paths=None, tax=config.TAX_RA
         exit_multiple = co.market_multiple
     else:
         exit_multiple = entry_ev / co.ebitda
+        if co.exit_cap is not None:
+            # a buyer that pays above a typical offer can't count on reselling at that higher multiple
+            exit_multiple = min(exit_multiple, co.exit_cap)
     exit_equity = np.maximum(exit_multiple * ebitda - debt, 0.0)
     with np.errstate(divide="ignore", invalid="ignore"):
         irr = np.where(exit_equity > 0, (exit_equity / equity0) ** (1.0 / hold) - 1.0, -1.0)

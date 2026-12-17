@@ -42,6 +42,13 @@ document.addEventListener("focusin", (e) => {
 document.addEventListener("focusout", () => (tip.hidden = true));
 document.addEventListener("scroll", () => (tip.hidden = true), { passive: true });
 
+/* ---------- width-aware charts ---------- */
+let slots = [], onResize = null, rsT = 0;
+const slot = (fn, cls = "") => { const id = "slot" + slots.length; slots.push([id, fn]); return `<div class="chart-slot ${cls}" id="${id}"></div>`; };
+const widthOf = (el) => Math.max(300, Math.round(el.getBoundingClientRect().width));
+function drawSlots() { for (const [id, fn] of slots) { const el = document.getElementById(id); if (el) el.innerHTML = fn(widthOf(el)); } }
+addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { drawSlots(); if (onResize) onResize(); }, 150); });
+
 /* ---------- data ---------- */
 async function load() {
   const get = (f) => fetch(`data/${f}`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); });
@@ -63,17 +70,19 @@ function setNav(key) {
 function route() {
   const parts = (location.hash.slice(1) || "/").split("/").filter(Boolean);
   const v = parts[0] || "radar";
-  tip.hidden = true;
+  tip.hidden = true; slots = []; onResize = null;
   if (v === "radar") { setNav("radar"); viewRadar(); document.title = "TakePrivate Radar: which TSX companies could a buyer take private?"; }
   else if (v === "company") { setNav("radar"); viewCompany(decodeURIComponent(parts[1] || "")); }
   else if (v === "deals") { setNav("deals"); viewDeals(); document.title = "Canadian take-private deals, 2016–2026 | TakePrivate Radar"; }
   else if (v === "findings") { setNav("findings"); viewFindings(); document.title = "Findings | TakePrivate Radar"; }
   else if (v === "method") { setNav("method"); viewMethod(); document.title = "Method and limits | TakePrivate Radar"; }
   else { $main.innerHTML = `<p class="error">There's no page at this address. <a href="#/">Go to the radar</a>.</p>`; }
+  drawSlots();
 }
 addEventListener("hashchange", () => { route(); scrollTo(0, 0); $main.focus({ preventScroll: true }); });
 
 /* ---------- radar page ---------- */
+const SHORT_SECTOR = { "Communication Services": "Comm. services", "Consumer Discretionary": "Discretionary", "Consumer Staples": "Staples", "Information Technology": "Tech" };
 const SIZE = [["all", "Any size"], ["s", "Under C$1B EV"], ["m", "C$1B to 5B"], ["l", "C$5B to 25B"], ["xl", "Over C$25B"]];
 const inSize = (c, k) => { const v = c.ev_cad_m; return k === "all" || (k === "s" && v < 1000) || (k === "m" && v >= 1000 && v < 5000) || (k === "l" && v >= 5000 && v < 25000) || (k === "xl" && v >= 25000); };
 const COLS = [
@@ -106,14 +115,14 @@ function viewRadar() {
       <p class="dek">Every non-financial company in the S&amp;P/TSX Composite, run through the buyout math that private equity, pension and infrastructure funds use, and checked against ${S.deals.length} Canadian take-privates since 2016.</p>
       <dl class="facts">
         <div><dt>Companies ranked</dt><dd>${m.n_ranked}</dd></div>
-        <div><dt>Median premium paid</dt><dd>${pct(m.median_premium)}</dd></div>
+        <div><dt>Median premium, arm's-length deals</dt><dd>${pct(m.median_premium)}</dd></div>
         <div><dt>EBITDA growth past PE buyers needed</dt><dd>${pct(pe, 1)} a year</dd></div>
         <div><dt>Where past targets rank today</dt><dd>Top ${pct(1 - bt.median_percentile)}</dd></div>
       </dl>
       <p class="credit-line">Credit today: high-yield debt costs <strong>${pct(cr.hy_yield, 1)}</strong>, a spread of <strong>${(cr.hy_oas * 100).toFixed(2)}%</strong> over treasuries. The model treats that as <strong>${esc(m.regimes[cr.regime].label.toLowerCase())}</strong>.</p>
     </div>
     <div class="radar-wrap">
-      ${radar(S.ranked.map((c) => ({ ticker: c.ticker, name: c.name, short: c.short, sector: c.sector, score: c.score, rank: c.rank, best_buyer: c.best_buyer, ev_cad_m: c.ev_cad_m })))}
+      ${slot((w) => radar(S.ranked.map((c) => ({ ticker: c.ticker, name: c.name, short: c.short, sector: w < 560 ? (SHORT_SECTOR[c.sector] || c.sector) : c.sector, score: c.score, rank: c.rank, best_buyer: c.best_buyer, ev_cad_m: c.ev_cad_m })), { size: Math.min(w, 720), labelTop: w < 560 ? 3 : 5 }))}
       <div class="radar-legend"><span>Closer to the centre means a higher score. Colour shows the best-fit buyer; size shows enterprise value.</span></div>
       <div class="radar-legend">${["PE", "Pension", "Infrastructure"].map((b) => `<span class="key">${swatch(b)}${BUYER_LABEL[b]}</span>`).join("")}</div>
     </div>
@@ -132,7 +141,8 @@ function viewRadar() {
     <p class="note" style="margin-top:12px">Growth a PE buyer needs: the yearly EBITDA growth a fund targeting 20% would need after paying today's price plus the median premium. Room to pay: how far above today's price the best-fit buyer could go and still hit its target. Debt stress: share of 10,000 simulated scenarios that break a leverage or interest-cover test.</p>
     ${excludedBlock()}
   </section>`;
-  const svg = $main.querySelector(".radar-wrap svg");
+  drawSlots();
+  const svg = $main.querySelector(".radar-wrap .chart-slot");
   svg.addEventListener("click", (e) => { const t = e.target.closest("[data-ticker]"); if (t) location.hash = `#/company/${encodeURIComponent(t.dataset.ticker)}`; });
   svg.addEventListener("keydown", (e) => { const t = e.target.closest("[data-ticker]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = `#/company/${encodeURIComponent(t.dataset.ticker)}`; } });
   const bind = (id, key, ev = "change") => $main.querySelector(id).addEventListener(ev, (e) => { tableState[key] = e.target.value; renderRows(); });
@@ -185,9 +195,10 @@ function viewCompany(ticker) {
   if (!c) { $main.innerHTML = `<p class="error">${esc(ticker)} isn't in the radar's universe. <a href="#/">Back to the ranking</a>.</p>`; return; }
   document.title = `${c.short} (${c.ticker}) | TakePrivate Radar`;
   const fc = c.fin_currency, conv = c.price / c.price_fin;
+  const ind = c.industry && c.industry !== c.sector ? String(c.industry).replace(new RegExp("^" + c.sector + "\\s*-\\s*"), "") : "";
   const head = `<p class="crumbs"><a href="#/">Radar</a> / ${esc(c.ticker)}</p>
   <div class="co-head"><div><h1>${esc(c.name)}</h1>
-    <p class="co-sub">${esc(c.ticker)} on the TSX. ${esc(c.sector)}${c.industry ? `, ${esc(c.industry)}` : ""}. ${money(c.price)} at the close on ${day(c.price_date)}.</p></div>
+    <p class="co-sub">${esc(c.ticker)} on the TSX. ${esc(c.sector)}${ind ? ` (${esc(ind.toLowerCase())})` : ""}. ${money(c.price)} at the close on ${day(c.price_date)}.</p></div>
     ${ok(c.score) ? `<div class="bigscore"><b>${c.score.toFixed(0)}</b><span>Rank ${c.rank} of ${S.ranked.length}</span></div>` : ""}</div>`;
   if (!c.lbo) {
     $main.innerHTML = `${head}<section><h2>Not ranked</h2><p>${esc(c.excluded_reason || "Missing data.")}</p>${numbersBlock(c)}</section>`;
@@ -205,25 +216,25 @@ function viewCompany(ticker) {
   <div class="parts">${parts.map(([t, v, col, d]) => `<div class="part"><h3>${t}: ${ok(v) ? Math.round(v * 100) : "–"}</h3><div class="bar"><span style="width:${ok(v) ? v * 100 : 0}%;background:${col}"></span></div><p>${d}</p></div>`).join("")}</div>
   ${c.data_flags ? `<p class="note flag">Data note: ${esc(c.data_flags)}.</p>` : ""}
   <section aria-labelledby="lbo-h"><h2 id="lbo-h">What a buyer could pay</h2>
-  <p class="muted">The model buys the company at today's price plus a premium, funds it with as much debt as lenders allow, uses all spare cash to repay debt, and sells at the same EBITDA multiple it paid. Change the inputs to see how the answer moves.</p>
+  <p class="muted">The model buys the company at today's price plus a premium, funds it with as much debt as lenders allow, uses all spare cash to repay debt, and sells at the EBITDA multiple of the offer. Change the inputs to see how the answer moves.</p>
   <div class="lbo-grid">
     <form class="controls" onsubmit="return false">
       <div class="field"><span>Buyer</span><div class="seg" role="group" aria-label="Buyer type">${["PE", "Pension", "Infrastructure"].map((b) => `<button type="button" data-buyer="${b}" aria-pressed="${b === st.buyer}">${BUYER_LABEL[b]}</button>`).join("")}</div></div>
       <label class="field"><span>Premium to today's price <output id="o-prem"></output></span><input type="range" id="i-prem" min="0" max="100" step="1" value="${st.premium}"></label>
       <label class="field"><span>EBITDA growth a year <output id="o-growth"></output></span><input type="range" id="i-growth" min="-5" max="15" step="0.5" value="${st.growth}"></label>
       <div class="field"><span>Credit conditions</span><div class="seg" role="group" aria-label="Credit conditions">${["tight", "normal", "easy"].map((r) => `<button type="button" data-regime="${r}" aria-pressed="${r === st.regime}">${S.meta.regimes[r].label.replace(" credit", "")}</button>`).join("")}</div></div>
-      <div class="field"><span>Exit multiple</span><div class="seg" role="group" aria-label="Exit multiple">${[["entry", "Same as paid"], ["market", "Today's market"]].map(([k, l]) => `<button type="button" data-exit="${k}" aria-pressed="${k === st.exit}">${l}</button>`).join("")}</div></div>
+      <div class="field"><span>Exit multiple</span><div class="seg" role="group" aria-label="Exit multiple">${[["entry", "Offer multiple"], ["market", "Today's multiple"]].map(([k, l]) => `<button type="button" data-exit="${k}" aria-pressed="${k === st.exit}">${l}</button>`).join("")}</div></div>
       <p class="note" id="o-elig"></p>
     </form>
     <div><p class="answer" id="o-answer" aria-live="polite"></p><p class="note" id="o-cap"></p>
-      <div class="chart"><p class="chart-title">The most each buyer type could pay per share</p><div id="c-price"></div></div></div>
+      <div class="chart"><p class="chart-title">The most each buyer type could pay per share</p><div id="c-price" class="chart-slot"></div></div></div>
   </div></section>
   <section aria-labelledby="mc-h"><h2 id="mc-h">How often the deal works</h2>
   <p class="muted">The same buyout run 10,000 times with EBITDA growth that swings around your growth input. The size of the swings comes from the stock's own volatility with the effect of its debt taken out (${pct(c.sigma)} a year here). Bad years tend to follow bad years.</p>
-  <div id="c-mc" class="chart"></div><dl class="stats" id="o-mc"></dl></section>
+  <div id="c-mc" class="chart chart-slot"></div><dl class="stats" id="o-mc"></dl></section>
   <section aria-labelledby="prof-h"><h2 id="prof-h">Next to past targets</h2>
   <p class="muted">Each line runs from the lowest to the highest value in today's ranked universe. The dot is ${esc(c.short)}; the diamond is the median past target before its deal.</p>
-  <div class="chart">${profileStrip(c)}</div></section>
+  <div class="chart">${slot((w) => profileStrip(c, w))}</div></section>
   <section aria-labelledby="num-h"><h2 id="num-h">Numbers used</h2>${numbersBlock(c)}</section>`;
 
   const co = { ebitda: c.ebitda_m, capex: c.capex_m, net_debt: c.net_debt_m, shares: c.shares_m, price: c.price_fin, lease_principal: c.lease_principal_est_m || 0, growth: 0.03 };
@@ -233,7 +244,7 @@ function viewCompany(ticker) {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
       const kd = kdOf(st.regime), g = st.growth / 100, prem = st.premium / 100;
-      const cg = { ...co, growth: g };
+      const cg = { ...co, growth: g, exit_cap: (co.price * (1 + prem) * co.shares + co.net_debt) / co.ebitda };
       const b = L.buyerFor(st.buyer, S.cfg, st.regime, { exit_mode: st.exit });
       const offer = co.price * (1 + prem);
       const out = L.runPath(cg, b, offer, kd, new Array(b.hold).fill(g));
@@ -244,7 +255,7 @@ function viewCompany(ticker) {
       const who = BUYER_LABEL[st.buyer].toLowerCase();
       $main.querySelector("#o-answer").innerHTML =
         `At a ${st.premium}% premium (${money(offer * conv)} a share), a ${esc(who)} earns <em>${pct(out.irr, 1)}</em> a year on its equity. ` +
-        (rg == null ? `No realistic growth rate gets it to its ${pct(b.hurdle)} target. ` : `To reach its ${pct(b.hurdle)} target, EBITDA would need to grow <em>${pct(rg, 1)}</em> a year. `) +
+        (rg == null ? `No realistic growth rate gets it to its ${pct(b.hurdle)} target. ` : rg <= 0 ? `It would reach its ${pct(b.hurdle)} target even if EBITDA shrank <em>${pct(-rg, 1)}</em> a year. ` : `To reach its ${pct(b.hurdle)} target, EBITDA would need to grow <em>${pct(rg, 1)}</em> a year. `) +
         (mp == null ? `No price clears that target under these inputs.` : `The most it could pay is <em>${money(mp * conv)}</em>, ${mp >= co.price ? pct(mp / co.price - 1) + " above" : pct(1 - mp / co.price) + " below"} today's price.`);
       $main.querySelector("#o-cap").textContent = `At that price: ${bigM(out.debt0, fc)} of new debt (${mult(out.debt0 / co.ebitda)} EBITDA) at ${pct(kd, 1)}, a ${bigM(out.equity0, fc)} equity cheque, ${b.hold}-year hold.`;
       const elig = c.eligible_buyers.includes(st.buyer);
@@ -254,9 +265,11 @@ function viewCompany(ticker) {
         const v = L.maxPrice(cg, bb, kd);
         return { label: BUYER_LABEL[a], value: v == null ? null : v * conv, color: BUYER_VAR[a], dim: !c.eligible_buyers.includes(a), tip: `${BUYER_LABEL[a]} targeting ${pct(bb.hurdle)} over ${bb.hold} years with up to ${bb.max_lev.toFixed(1)}x debt` };
       });
-      $main.querySelector("#c-price").innerHTML = priceBars(rows, [{ x: co.price * conv, label: `Today ${money(co.price * conv)}`, dash: true }, { x: offer * conv, label: `Offer ${money(offer * conv)}` }], { fmt: (v) => money(v) });
+      const cp = $main.querySelector("#c-price");
+      cp.innerHTML = priceBars(rows, [{ x: co.price * conv, label: `Today ${money(co.price * conv)}`, dash: true }, { x: offer * conv, label: `Offer ${money(offer * conv)}` }], { fmt: (v) => money(v), w: widthOf(cp) });
       const mc = L.simulate(cg, b, offer, kd, c.sigma);
-      $main.querySelector("#c-mc").innerHTML = histogram(mc, b.hurdle);
+      const cm = $main.querySelector("#c-mc");
+      cm.innerHTML = histogram(mc, b.hurdle, { w: widthOf(cm), h: Math.min(260, Math.max(200, widthOf(cm) * 0.3)) });
       $main.querySelector("#o-mc").innerHTML = [["Hit the target return", pct(mc.p_hit_hurdle)], ["Lose money", pct(mc.p_loss)], ["Break a debt covenant", pct(mc.p_breach)], ["Median IRR", pct(mc.irr_median, 1)], ["Middle half of outcomes", `${pct(mc.irr_p25)} to ${pct(mc.irr_p75)}`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     });
   };
@@ -268,10 +281,11 @@ function viewCompany(ticker) {
   });
   form.querySelector("#i-prem").addEventListener("input", (e) => { st.premium = +e.target.value; update(); });
   form.querySelector("#i-growth").addEventListener("input", (e) => { st.growth = +e.target.value; update(); });
+  onResize = update;
   update();
 }
 
-function profileStrip(c) {
+function profileStrip(c, w) {
   const feats = S.meta.profile_features;
   const pool = S.ranked;
   const rankIn = (f, v) => { const vals = pool.map((x) => x.profile_vals?.[f]).filter(ok).sort((a, b) => a - b); if (!ok(v) || !vals.length) return null; const below = vals.filter((x) => x < v).length, eq = vals.filter((x) => x === v).length; return (below + eq / 2) / vals.length; };
@@ -280,7 +294,7 @@ function profileStrip(c) {
     const val = c.profile_vals?.[f];
     return { label: v.label, pct: rankIn(f, val), target: rankIn(f, v.target_median), tip: `${esc(c.short)}: ${fmtF[f](val)}`, targetTip: `Median past target: ${fmtF[f](v.target_median)} (${v.n_targets} deals)` };
   });
-  return stripRows(rows);
+  return stripRows(rows, { w });
 }
 
 function numbersBlock(c) {
@@ -334,7 +348,7 @@ function viewFindings() {
   <p>That is far more than most companies grow on their own, so the gap is the plan: add-on acquisitions, cost cuts, margin expansion, or paying a premium because the buyer can use the business in ways the market can't. For comparison, the median company on today's radar would need ${pct(uniReq, 1)} at a typical premium.</p>
   <p class="callout">Infrastructure and pension buyers, who accept lower returns over longer holds, needed much less: ${pct(s.required_growth_std_by_archetype?.Infrastructure?.median, 1)} and ${pct(s.required_growth_std_by_archetype?.Pension?.median, 1)}.</p></div>
   <div class="chart"><p class="chart-title">Yearly EBITDA growth needed to hit the buyer's target return at the price paid</p>
-  ${dotRows(okD.map((x) => ({ label: shortName(x.company), a: x.required_growth_std, color: BUYER_VAR[x.archetype], tip: `${esc(x.company)}: ${pct(x.required_growth_std, 1)} a year for a ${pct(x.hurdle_std)} target` })), { domain: [0, 0.25], ticks: [0, 0.05, 0.1, 0.15, 0.2, 0.25], fmt: (v) => pct(v), aLabel: "growth needed" })}
+  ${slot((w) => dotRows(okD.map((x) => ({ label: shortName(x.company), a: x.required_growth_std, color: BUYER_VAR[x.archetype], tip: `${esc(x.company)}: ${pct(x.required_growth_std, 1)} a year for a ${pct(x.hurdle_std)} target` })), { w, domain: [0, 0.25], ticks: [0, 0.05, 0.1, 0.15, 0.2, 0.25], fmt: (v) => pct(v), aLabel: "growth needed" }))}
   <div class="radar-legend">${["PE", "Pension", "Infrastructure"].map((b) => `<span class="key">${swatch(b)}${BUYER_LABEL[b]}</span>`).join("")}</div>
   ${dataTable(["Deal", "Buyer type", "Growth needed", "Return at 3% growth"], okD.map((x) => [esc(x.company), esc(x.buyer_type), pct(x.required_growth_std, 1), pct(x.implied_irr_std, 1)]))}</div></section>
 
@@ -342,28 +356,28 @@ function viewFindings() {
   <p>On EBITDA built straight from the financial statements, buyers paid a median <b>${mult(s.ev_ebitda_std_paid.median)}</b>. On the adjusted EBITDA the companies reported themselves, the same deals look like <b>${mult(s.ev_ebitda_adj_paid.median)}</b>. Adjusted EBITDA was a median ${(s.adj_to_std_ebitda.median).toFixed(2)} times the reported figure.</p>
   <p>The gap is widest in software and post-merger companies, where restructuring, stock compensation and acquisition costs are added back. A screen that uses adjusted numbers makes these companies look much cheaper than the statements say.</p></div>
   <div class="chart"><p class="chart-title">EV / EBITDA paid: reported (filled) and company-adjusted (open)</p>
-  ${dotRows(both.map((x) => ({ label: shortName(x.company), a: x.ev_ebitda_std_paid, b: x.ev_ebitda_adj_paid })), { domain: [0, 50], ticks: [0, 10, 20, 30, 40, 50], fmt: (v) => v.toFixed(1) + "x", aLabel: "reported", bLabel: "adjusted" })}
+  ${slot((w) => dotRows(both.map((x) => ({ label: shortName(x.company), a: x.ev_ebitda_std_paid, b: x.ev_ebitda_adj_paid })), { w, domain: [0, 50], ticks: [0, 10, 20, 30, 40, 50], fmt: (v) => v.toFixed(1) + "x", aLabel: "reported", bLabel: "adjusted" }))}
   ${dataTable(["Deal", "Reported", "Adjusted", "Adjusted / reported EBITDA"], both.map((x) => [esc(x.company), mult(x.ev_ebitda_std_paid), mult(x.ev_ebitda_adj_paid), ok(x.adj_to_std_ebitda) ? x.adj_to_std_ebitda.toFixed(2) + "x" : "–"]))}</div></section>
 
   <section class="finding"><div><h2>A third over the market price, with a wide spread</h2>
   <p>The median premium to the unaffected share price was <b>${pct(s.premium.median)}</b>, and the middle half of deals fell between ${pct(s.premium.p25)} and ${pct(s.premium.p75)}.</p>
   <p>Buyers that already controlled the company paid a median ${pct(ctrl.controlling.median)} (${ctrl.controlling.n} deals), against ${pct(ctrl.other.median)} for everyone else. Minority holders have less leverage when the buyer already owns most of the votes.</p></div>
   <div class="chart"><p class="chart-title">Premium to the unaffected share price</p>
-  ${dotRows(prem.map((x) => ({ label: shortName(x.company), a: x.premium, color: BUYER_VAR[x.archetype] })), { domain: [0, 1.6], ticks: [0, 0.4, 0.8, 1.2, 1.6], fmt: (v) => pct(v), refs: [{ x: s.premium.median, label: `Median ${pct(s.premium.median)}` }], aLabel: "premium" })}
+  ${slot((w) => dotRows(prem.map((x) => ({ label: shortName(x.company), a: x.premium, color: BUYER_VAR[x.archetype] })), { w, domain: [0, 1.6], ticks: [0, 0.4, 0.8, 1.2, 1.6], fmt: (v) => pct(v), refs: [{ x: s.premium.median, label: `Median ${pct(s.premium.median)}` }], aLabel: "premium" }))}
   ${dataTable(["Deal", "Buyer", "Premium", "Buyer already held"], prem.map((x) => [esc(x.company), esc(x.buyer_type), pct(x.premium), ok(x.buyer_prior_stake_pct) ? x.buyer_prior_stake_pct + "%" : "–"]))}</div></section>
 
   <section class="finding"><div><h2>Some deals were priced in before they were signed</h2>
   <p>When a sale process leaks or is announced, the stock moves before the deal does. Measured from the unaffected price, this share of the final premium was already in the stock on the day before signing.</p>
   <p>Anyone who buys on the rumour gets the rest; anyone who waits for the announcement gets what's left. The radar uses each target's unaffected price, so these run-ups don't flatter the backtest.</p></div>
   <div class="chart"><p class="chart-title">Share of the premium already in the price before the deal was announced</p>
-  ${barRows(leak.map((x) => ({ label: shortName(x.company), value: x.premium_priced_in_share })), { domain: [0, 1], fmt: (v) => pct(v) })}
+  ${slot((w) => barRows(leak.map((x) => ({ label: shortName(x.company), value: x.premium_priced_in_share })), { w, domain: [0, 1], fmt: (v) => pct(v) }))}
   ${dataTable(["Deal", "Unaffected price", "Day before signing", "Offer"], leak.map((x) => [esc(x.company), money(x.undisturbed_price, x.currency), money(x.pre_announce_close, x.currency), money(x.offer_price, x.currency)]))}</div></section>
 
   <section class="finding"><div><h2>What targets looked like before their deals</h2>
   <p>Comparing each target's pre-deal numbers with today's TSX universe shows which traits separate them. A bar to the right means targets had more of the trait than a typical TSX company; the length shows how cleanly it separates them (1 would be perfect separation).</p>
   <p>The radar's target-profile score uses these separations as its weights, shrunk toward zero when few deals have the number.</p></div>
   <div class="chart"><p class="chart-title">How strongly each trait separated targets from the TSX universe</p>
-  ${barRows(feats.map(([f, v]) => ({ label: v.label, value: (v.auc - 0.5) * 2, color: v.auc >= 0.5 ? "var(--c-lbo)" : "var(--c-profile)", tip: `${featWords[f] ? featWords[f][v.auc >= 0.5 ? 0 : 1] : v.label} (${v.n_targets} targets)` })), { domain: [-1, 1], zero: 0, fmt: (v) => (v >= 0 ? "+" : "") + v.toFixed(2) })}
+  ${slot((w) => barRows(feats.map(([f, v]) => ({ label: v.label, value: (v.auc - 0.5) * 2, color: v.auc >= 0.5 ? "var(--c-lbo)" : "var(--c-profile)", tip: `${featWords[f] ? featWords[f][v.auc >= 0.5 ? 0 : 1] : v.label} (${v.n_targets} targets)` })), { w, domain: [-1, 1], zero: 0, fmt: (v) => (v >= 0 ? "+" : "") + v.toFixed(2) }))}
   ${dataTable(["Trait", "Targets with data", "Median target", "Median TSX company", "Weight in score"], feats.map(([f, v]) => [esc(v.label), v.n_targets, ok(v.target_median) ? v.target_median.toFixed(2) : "–", ok(v.universe_median) ? v.universe_median.toFixed(2) : "–", pct(v.weight)]))}</div></section>
 
   <section class="finding"><div><h2>Does the radar find past targets?</h2>
@@ -371,7 +385,7 @@ function viewFindings() {
   <p>The median past target lands at the <b>${pct(bt.summary.median_percentile)}</b> percentile; ${pct(bt.summary.top_quintile_share)} land in the top fifth, against 20% for a random pick. Ranking by cheapest EV / EBITDA puts the same companies at a median ${pct(bt.summary.cheapest_rule_median_percentile)}.</p>
   <p class="callout">This is an approximation with ${bt.summary.n_scored} deals: targets are ranked against today's companies, not the market of their time. A proper point-in-time backtest needs historical data for every TSX company and is the next version.</p></div>
   <div class="chart"><p class="chart-title">Percentile rank of past targets: radar score (filled) and cheapest-multiple screen (open)</p>
-  ${dotRows(btD.map((x) => ({ label: `${shortName(x.company)} (${x.year})`, a: x.percentile, b: x.cheapness_percentile })), { domain: [0, 1], ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], fmt: (v) => pct(v), refs: [{ x: 0.8, label: "Top fifth" }], aLabel: "radar percentile", bLabel: "cheapest-multiple percentile" })}
+  ${slot((w) => dotRows(btD.map((x) => ({ label: `${shortName(x.company)} (${x.year})`, a: x.percentile, b: x.cheapness_percentile })), { w, domain: [0, 1], ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], fmt: (v) => pct(v), refs: [{ x: 0.8, label: "Top fifth" }], aLabel: "radar percentile", bLabel: "cheapest-multiple percentile" }))}
   ${dataTable(["Deal", "Radar percentile", "Cheapest-multiple percentile", "Score"], btD.map((x) => [esc(x.company), pct(x.percentile), pct(x.cheapness_percentile), x.score.toFixed(0)]))}</div></section>`;
 }
 
@@ -398,7 +412,7 @@ function viewMethod() {
   <h3>Sector record</h3>
   <p>How often arm's-length take-privates happened in the sector relative to its share of the universe, smoothed so a sector with no deals isn't treated as impossible.</p>
   <h2>The LBO model</h2>
-  <p>Annual model: buy at the offer price, refinance existing net debt, raise new debt up to the tightest of the leverage cap, an interest-cover floor and a minimum equity cheque, sweep all free cash flow into debt repayment, pay ${pct(0.265, 1)} cash tax, keep capex and lease payments at their current share of EBITDA, and sell at the entry multiple. Cost of debt is the ICE BofA US high-yield effective yield (${pct(cr.hy_yield, 1)} on ${day(cr.as_of)}); for deals before its history starts, Moody's Baa yield plus 2.0%.</p>
+  <p>Annual model: buy at the offer price, refinance existing net debt, raise new debt up to the tightest of the leverage cap, an interest-cover floor and a minimum equity cheque, sweep all free cash flow into debt repayment, pay ${pct(0.265, 1)} cash tax, keep capex and lease payments at their current share of EBITDA, and sell at the multiple paid. A buyer that pays more than a typical offer (today's price plus the median premium) is assumed to sell at the typical offer's multiple, not its own higher one. Cost of debt is the ICE BofA US high-yield effective yield (${pct(cr.hy_yield, 1)} on ${day(cr.as_of)}); for deals before its history starts, Moody's Baa yield plus 2.0%.</p>
   <div class="table-scroll"><table><thead><tr><th>Buyer</th><th class="num">Target return</th><th class="num">Hold</th><th class="num">Max debt / EBITDA</th><th class="num">Min interest cover</th><th class="num">Min equity</th><th class="num">Fees</th></tr></thead><tbody>
   ${Object.entries(b).map(([k, v]) => `<tr><td>${swatch(k)} ${esc(v.label)}</td><td class="num">${pct(v.hurdle)}</td><td class="num">${v.hold} years</td><td class="num">${v.max_lev.toFixed(1)}x</td><td class="num">${v.min_cov.toFixed(2)}x</td><td class="num">${pct(v.min_equity)}</td><td class="num">${pct(v.fees)}</td></tr>`).join("")}
   </tbody></table></div>

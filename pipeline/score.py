@@ -207,7 +207,9 @@ def run():
             co = lbo.Company(ebitda=r["ebitda_m"], capex=r["capex_m"], net_debt=r["net_debt_m"], shares=r["shares_m"],
                              price=r["price_fin"], lease_principal=r["est_lease_principal_m"], growth=BASE_GROWTH)
             typical = co.price * (1 + med_prem)
+            co.exit_cap = (typical * co.shares + co.net_debt) / co.ebitda
             rec["typical_offer_price_fin"] = typical
+            rec["exit_cap"] = co.exit_cap
             asset_vol = montecarlo.asset_vol_from_equity(r["vol_1y"] if pd.notna(r["vol_1y"]) else 0.3,
                                                          r["market_cap_m"], r["net_debt_m"])
             rec["asset_vol"] = asset_vol
@@ -283,6 +285,7 @@ def backtest(e, arm, u, m, df, ok):
         co = lbo.Company(ebitda=r["ebitda_m"], capex=r["capex_m"], net_debt=r["total_debt_m"] - r["cash_m"],
                          shares=r["shares_out_m"], price=price,
                          lease_principal=r["lease_principal_m"] if pd.notna(r["lease_principal_m"]) else 0.0, growth=BASE_GROWTH)
+        co.exit_cap = (price * (1 + med_prem) * co.shares + co.net_debt) / co.ebitda
         blk = lbo_block(co, kd, regime, price * (1 + med_prem))
         elig = ["PE"] + (["Pension", "Infrastructure"] if r["gics_sector"] == "Utilities" else [])
         best = max(elig, key=lambda a: blk[a]["headroom"] if blk[a]["headroom"] is not None else -9)

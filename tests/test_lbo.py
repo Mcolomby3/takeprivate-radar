@@ -39,4 +39,7 @@ assert hi > lo, (lo, hi)
 
 # 8. negative EBITDA has no LBO price
 assert lbo.max_price(lbo.Company(-5, 1, 0, 10, 5), pe, kd) is None
+# 9. capping the exit multiple can only lower the max price
+capped = lbo.Company(**{**co.__dict__, "exit_cap": co.market_multiple * 1.2})
+assert lbo.max_price(capped, infra, kd) <= lbo.max_price(co, infra, kd)
 print("all LBO tests passed; PE max price", round(mp, 2), "| infra", round(lbo.max_price(co, infra, kd), 2))
