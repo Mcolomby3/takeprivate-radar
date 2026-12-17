@@ -65,4 +65,4 @@ def clean(o):
 
 def write_json(name, obj):
     SITE_DATA.mkdir(parents=True, exist_ok=True)
-    (SITE_DATA / name).write_text(json.dumps(clean(obj), indent=1, ensure_ascii=False))
+    (SITE_DATA / name).write_text(json.dumps(clean(obj), separators=(",", ":"), ensure_ascii=False))

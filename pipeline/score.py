@@ -21,7 +21,7 @@ from .common import DATA, market_series, write_json, clean
 W_LBO, W_PROFILE, W_SECTOR = 0.45, 0.35, 0.20
 FEAS_FULL, FEAS_ZERO = 25_000.0, 75_000.0   # C$ millions EV
 BASE_GROWTH = 0.03
-MC_GROWTH = 0.04
+MC_GROWTH = BASE_GROWTH   # same growth assumption as the LBO math, so the site sliders reproduce it
 LEASE_PRINCIPAL_RATE = 0.15
 PENDING = {"CPX": "Take-private agreement announced (Apollo funds + CPP Investments)"}
 
@@ -219,10 +219,16 @@ def run():
             co.growth = MC_GROWTH
             b = lbo.Buyer.from_archetype(best, regime=regime)
             rec["mc"] = montecarlo.simulate(co, b, typical, kd, sigma=sigma, n=10_000)
+            rec["sigma"] = sigma
             rg = rec["lbo"]["PE"]["required_growth"]
             rec["req_growth_pe"] = 0.60 if rg is None else rg
             rec["headroom_best"] = rec["lbo"][best]["headroom"]
         rec["excluded_reason"] = "; ".join(reasons)
+        rec["price_fin"] = r["price_fin"]
+        rec["shares_m"] = r["shares_m"]
+        rec["lease_principal_est_m"] = r["est_lease_principal_m"]
+        rec["profile_vals"] = {f: (None if pd.isna(r[FEATURES[f][0]]) else float(r[FEATURES[f][0]])) for f in FEATURES}
+        rec["profile_pct"] = {f: (None if pd.isna(r[FEATURES[f][0]]) else float(pct_rank([r[FEATURES[f][0]]], m[FEATURES[f][0]])[0])) for f in FEATURES}
         rows.append(rec)
 
     df = pd.DataFrame(rows)
@@ -240,7 +246,7 @@ def run():
     df["rank"] = df["score"].rank(ascending=False, method="min")
     df = df.sort_values(["score"], ascending=False, na_position="last")
 
-    meta = dict(credit=credit, median_premium=med_prem, n_arm_deals=int(len(arm)),
+    meta = dict(generated_at=pd.Timestamp.now(tz="America/Toronto").isoformat(timespec="minutes"), credit=credit, median_premium=med_prem, n_arm_deals=int(len(arm)),
                 required_growth_benchmark=req_bench, weights=dict(lbo=W_LBO, profile=W_PROFILE, sector=W_SECTOR),
                 profile_features=weights, sector_lifts=lifts, base_growth=BASE_GROWTH, mc_growth=MC_GROWTH,
                 feasibility=dict(full=FEAS_FULL, zero=FEAS_ZERO), buyers=config.BUYERS,
