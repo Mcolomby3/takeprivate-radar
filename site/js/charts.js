@@ -7,8 +7,9 @@ export const BUYER_LABEL = { PE: "Private equity", Pension: "Pension fund", Infr
 const pct = (x, d = 0) => (x == null || isNaN(x) ? "–" : (x * 100).toFixed(d) + "%");
 
 /* ---------- the radar (hero) ---------- */
-export function radar(companies, { size = 640, labelTop = 5 } = {}) {
-  const c = size / 2, R = size / 2 - 64;
+export function radar(companies, { size = 640, labelTop = 5, margin = 64, compact = false } = {}) {
+  const c = size / 2, R = size / 2 - margin;
+  const secBoxes = [];
   const bySector = new Map();
   for (const co of companies) {
     if (!bySector.has(co.sector)) bySector.set(co.sector, []);
@@ -28,9 +29,18 @@ export function radar(companies, { size = 640, labelTop = 5 } = {}) {
     const w = span * (list.length / total);
     seps.push(a0 - gap / 2);
     const mid = a0 + w / 2;
-    const lx = c + (R + 22) * Math.cos(mid), ly = c + (R + 22) * Math.sin(mid);
     const anchor = Math.abs(Math.cos(mid)) < 0.25 ? "middle" : Math.cos(mid) > 0 ? "start" : "end";
-    labels.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" class="r-sector">${esc(sector)}</text>`);
+    const tw = sector.length * (compact ? 6 : 7) + 6;
+    for (const push of [18, 34, 50, 66]) {
+      const lx = c + (R + push) * Math.cos(mid), ly = c + (R + push) * Math.sin(mid);
+      const x1 = anchor === "start" ? lx : anchor === "end" ? lx - tw : lx - tw / 2;
+      const box = { x1, x2: x1 + tw, y1: ly - 9, y2: ly + 9 };
+      if (!secBoxes.some((p) => !(box.x2 < p.x1 || box.x1 > p.x2 || box.y2 < p.y1 || box.y1 > p.y2)) || push === 66) {
+        secBoxes.push(box);
+        labels.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" class="r-sector">${esc(sector)}</text>`);
+        break;
+      }
+    }
     const sorted = [...list].sort((a, b) => a.name.localeCompare(b.name));
     sorted.forEach((d, i) => {
       const ang = a0 + w * (i + 0.5) / sorted.length;
@@ -55,12 +65,12 @@ export function radar(companies, { size = 640, labelTop = 5 } = {}) {
     });
     a0 += w + gap;
   }
-  const rings = [80, 60, 40, 20].map((s) => `<circle cx="${c}" cy="${c}" r="${rOf(s).toFixed(1)}" class="r-ring"/>` +
+  const rings = (compact ? [80, 40] : [80, 60, 40, 20]).map((s) => `<circle cx="${c}" cy="${c}" r="${rOf(s).toFixed(1)}" class="r-ring"/>` +
     `<text x="${(c + 4).toFixed(1)}" y="${(c - rOf(s) + 13).toFixed(1)}" class="r-ringlab">${s}</text>`).join("");
   const sepLines = seps.map((a) => `<line x1="${c}" y1="${c}" x2="${(c + R * Math.cos(a)).toFixed(1)}" y2="${(c + R * Math.sin(a)).toFixed(1)}" class="r-sep"/>`).join("");
   const sweepPath = `M0,0 L${R},0 A${R},${R} 0 0,0 ${(R * Math.cos(-0.5)).toFixed(1)},${(R * Math.sin(-0.5)).toFixed(1)} Z`;
   return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Radar of ${total} TSX companies: closer to the centre means a higher take-private score.">
-  <style>.r-ring{fill:none;stroke:var(--radar-ring);stroke-width:1}.r-sep{stroke:var(--radar-ring);stroke-width:1}.r-ringlab{font:500 11px var(--body);fill:var(--ink-3)}.r-sector{font:500 12.5px var(--body);fill:var(--ink-2)}.r-name{font:600 12.5px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--radar-bg);stroke-width:3px}</style>
+  <style>.r-ring{fill:none;stroke:var(--radar-ring);stroke-width:1}.r-sep{stroke:var(--radar-ring);stroke-width:1}.r-ringlab{font:500 11px var(--body);fill:var(--ink-3)}.r-sector{font:500 ${compact ? 11 : 12.5}px var(--body);fill:var(--ink-2)}.r-name{font:600 12.5px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--radar-bg);stroke-width:3px}</style>
   <circle cx="${c}" cy="${c}" r="${R}" fill="var(--radar-bg)"/>
   ${rings}${sepLines}
   <g transform="translate(${c},${c})"><g class="sweep-arm" style="opacity:0"><path d="${sweepPath}" fill="var(--sweep)"/></g></g>

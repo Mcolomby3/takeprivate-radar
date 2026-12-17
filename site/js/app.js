@@ -82,7 +82,7 @@ function route() {
 addEventListener("hashchange", () => { route(); scrollTo(0, 0); $main.focus({ preventScroll: true }); });
 
 /* ---------- radar page ---------- */
-const SHORT_SECTOR = { "Communication Services": "Comm. services", "Consumer Discretionary": "Discretionary", "Consumer Staples": "Staples", "Information Technology": "Tech" };
+const SHORT_SECTOR = { "Communication Services": "Telecom", "Consumer Discretionary": "Discret.", "Consumer Staples": "Staples", "Information Technology": "Tech", "Health Care": "Health", "Industrials": "Industrial" };
 const SIZE = [["all", "Any size"], ["s", "Under C$1B EV"], ["m", "C$1B to 5B"], ["l", "C$5B to 25B"], ["xl", "Over C$25B"]];
 const inSize = (c, k) => { const v = c.ev_cad_m; return k === "all" || (k === "s" && v < 1000) || (k === "m" && v >= 1000 && v < 5000) || (k === "l" && v >= 5000 && v < 25000) || (k === "xl" && v >= 25000); };
 const COLS = [
@@ -122,7 +122,7 @@ function viewRadar() {
       <p class="credit-line">Credit today: high-yield debt costs <strong>${pct(cr.hy_yield, 1)}</strong>, a spread of <strong>${(cr.hy_oas * 100).toFixed(2)}%</strong> over treasuries. The model treats that as <strong>${esc(m.regimes[cr.regime].label.toLowerCase())}</strong>.</p>
     </div>
     <div class="radar-wrap">
-      ${slot((w) => radar(S.ranked.map((c) => ({ ticker: c.ticker, name: c.name, short: c.short, sector: w < 560 ? (SHORT_SECTOR[c.sector] || c.sector) : c.sector, score: c.score, rank: c.rank, best_buyer: c.best_buyer, ev_cad_m: c.ev_cad_m })), { size: Math.min(w, 720), labelTop: w < 560 ? 3 : 5 }))}
+      ${slot((w) => radar(S.ranked.map((c) => ({ ticker: c.ticker, name: c.name, short: c.short, sector: w < 560 ? (SHORT_SECTOR[c.sector] || c.sector) : c.sector, score: c.score, rank: c.rank, best_buyer: c.best_buyer, ev_cad_m: c.ev_cad_m })), { size: Math.min(w, 720), labelTop: w < 560 ? 0 : 5, margin: w < 560 ? 62 : 92, compact: w < 560 }))}
       <div class="radar-legend"><span>Closer to the centre means a higher score. Colour shows the best-fit buyer; size shows enterprise value.</span></div>
       <div class="radar-legend">${["PE", "Pension", "Infrastructure"].map((b) => `<span class="key">${swatch(b)}${BUYER_LABEL[b]}</span>`).join("")}</div>
     </div>
@@ -345,7 +345,7 @@ function viewFindings() {
 
   <section class="finding"><div><h2>Buyers paid for growth they would have to create</h2>
   <p>Run each arm's-length deal through a plain LBO: today's debt limits, the high-yield borrowing cost on the announcement date, margins held flat and a sale at the multiple paid. To earn the 20% a year that private equity targets, PE buyers needed EBITDA to grow a median <b>${pct(peReq, 1)}</b> a year at the prices they paid.</p>
-  <p>That is far more than most companies grow on their own, so the gap is the plan: add-on acquisitions, cost cuts, margin expansion, or paying a premium because the buyer can use the business in ways the market can't. For comparison, the median company on today's radar would need ${pct(uniReq, 1)} at a typical premium.</p>
+  <p>That is about five times the 3% the model assumes, so the gap is the buyer's plan: add-on acquisitions, cost cuts, margin expansion, or paying a premium because the buyer can use the business in ways the market can't. For comparison, the median company on today's radar would need ${pct(uniReq, 1)} at a typical premium.</p>
   <p class="callout">Infrastructure and pension buyers, who accept lower returns over longer holds, needed much less: ${pct(s.required_growth_std_by_archetype?.Infrastructure?.median, 1)} and ${pct(s.required_growth_std_by_archetype?.Pension?.median, 1)}.</p></div>
   <div class="chart"><p class="chart-title">Yearly EBITDA growth needed to hit the buyer's target return at the price paid</p>
   ${slot((w) => dotRows(okD.map((x) => ({ label: shortName(x.company), a: x.required_growth_std, color: BUYER_VAR[x.archetype], tip: `${esc(x.company)}: ${pct(x.required_growth_std, 1)} a year for a ${pct(x.hurdle_std)} target` })), { w, domain: [0, 0.25], ticks: [0, 0.05, 0.1, 0.15, 0.2, 0.25], fmt: (v) => pct(v), aLabel: "growth needed" }))}

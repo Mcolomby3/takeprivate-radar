@@ -50,6 +50,7 @@ h2 { font-size: 28px; line-height: 1.15; font-weight: 600; }
 h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 p { margin: 0 0 1em; max-width: 68ch; }
 .dek { font-size: 18px; color: var(--ink-2); max-width: 46ch; }
+h1 + .dek { margin-top: 18px; }
 .muted { color: var(--ink-2); }
 .small { font-size: 14px; }
 section { padding: 40px 0; }
