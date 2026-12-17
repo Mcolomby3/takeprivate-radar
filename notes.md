@@ -167,3 +167,5 @@ later wins.
 
 - IFRS 16 took effect in 2019. Snapshots using pre-2019 financials expense operating leases above EBITDA, so their EBITDA and debt are not directly comparable with later deals. Flagged in notes; where the lease expense is disclosed it is recorded so EBITDAR can be compared.
 - Controlling-holder deals (the buyer already owned or controlled the company before the deal) are flagged. They behave differently: smaller premiums, squeeze-outs, repricing.
+- ebitda_basis column: "standardized" = built from IFRS/GAAP operating profit + D&A per the rule above; "reported" = the company's own EBITDA figure used only when the components were not available (flagged so analytics can exclude it).
+- pre_announce_close column: last close before the definitive announcement. Filled only when stated in deal documents or when the documented unaffected date is the trading day right before the announcement. The gap between undisturbed price and pre-announcement close measures how much of the premium leaked or was priced in early.
