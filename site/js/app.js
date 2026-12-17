@@ -74,6 +74,9 @@ function route() {
   const v = h.startsWith("company-") ? "company" : (h || "radar");
   const parts = [v, h.startsWith("company-") ? h.slice(8).replace(/--/g, ".") : ""];
   tip.hidden = true; slots = []; onResize = null;
+  // Page-view analytics: hash routes don't change the URL path, so report each view explicitly.
+  const path = v === "radar" ? "/" : v === "company" ? `/company/${parts[1]}` : `/${v}`;
+  try { if (window.va) window.va("pageview", { path, route: v === "company" ? "/company/[ticker]" : path }); } catch (e) { /* analytics is optional */ }
   if (v === "radar") { setNav("radar"); viewRadar(); document.title = "TakePrivate Radar: which TSX companies could a buyer take private?"; }
   else if (v === "company") { setNav("radar"); viewCompany(parts[1]); }
   else if (v === "deals") { setNav("deals"); viewDeals(); document.title = "Canadian take-private deals, 2017–2026 | TakePrivate Radar"; }
