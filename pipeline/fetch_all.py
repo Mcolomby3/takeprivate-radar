@@ -9,7 +9,7 @@ Writes (all under data/):
   market/*.csv                credit spreads, yields, FX and policy rate
 Safe to re-run: cached tickers are skipped, failures are listed at the end.
 """
-import io, json, sys, time, datetime as dt, urllib.request
+import io, json, ssl, sys, time, datetime as dt, urllib.request
 import numpy as np
 import pandas as pd
 
@@ -17,6 +17,12 @@ from .common import DATA, MKT
 
 RAW = DATA / "raw" / "yf"
 UA = {"User-Agent": "Mozilla/5.0 (takeprivate-radar research project)"}
+
+try:  # python.org builds on macOS ship without root certificates; use certifi's bundle
+    import certifi
+    SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    SSL_CTX = ssl.create_default_context()
 INFO_KEYS = ["shortName", "longName", "sector", "industry", "currency", "financialCurrency", "marketCap",
              "enterpriseValue", "sharesOutstanding", "currentPrice", "regularMarketPrice", "fiftyTwoWeekHigh",
              "heldPercentInsiders", "heldPercentInstitutions", "numberOfAnalystOpinions", "beta",
@@ -27,7 +33,7 @@ INFO_KEYS = ["shortName", "longName", "sector", "industry", "currency", "financi
 def http_get(url, tries=3):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=SSL_CTX) as r:
                 return r.read()
         except Exception:
             if i == tries - 1:
