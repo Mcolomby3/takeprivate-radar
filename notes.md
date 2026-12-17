@@ -171,3 +171,4 @@ later wins.
 - pre_announce_close column: last close before the definitive announcement. Filled only when stated in deal documents or when the documented unaffected date is the trading day right before the announcement. The gap between undisturbed price and pre-announcement close measures how much of the premium leaked or was priced in early.
 - adj_ebitda_m column: company-adjusted EBITDA as disclosed (non-IFRS), kept separately so the site can show standardized vs adjusted multiples side by side.
 - buyer_prior_stake_pct: share of the target the buyer group already owned before the deal (blank = none or not disclosed). Above 50% = controlling-holder deal.
+- Recent deals (2026) and the live universe use Yahoo Finance's standardized annual statements, put through the same EBITDA/debt/cash rules; the source column says so.
