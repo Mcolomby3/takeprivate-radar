@@ -164,3 +164,6 @@ later wins.
 
 - Blank = not found. Never guess.
 
+
+- IFRS 16 took effect in 2019. Snapshots using pre-2019 financials expense operating leases above EBITDA, so their EBITDA and debt are not directly comparable with later deals. Flagged in notes; where the lease expense is disclosed it is recorded so EBITDAR can be compared.
+- Controlling-holder deals (the buyer already owned or controlled the company before the deal) are flagged. They behave differently: smaller premiums, squeeze-outs, repricing.
