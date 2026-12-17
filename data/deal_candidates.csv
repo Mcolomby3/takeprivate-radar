@@ -4,14 +4,14 @@ C002,Mitel Networks,MNW,2018-04,Searchlight Capital Partners,PE,Check,From memor
 C003,Student Transportation,STB,2018-03,CDPQ + Ullico,Pension,Check,From memory - confirm,N
 C004,Enercare,ECI,2018-08,Brookfield Infrastructure,Infrastructure,Check,From memory - confirm,N
 C005,WestJet Airlines,WJA,2019-05,Onex,PE,Yes,Completed Dec 2019; confirm announce date,Partial
-C006,Hudson's Bay Company,HBC,2019-06-10,Richard Baker-led consortium incl Rhone Capital,Consortium,Yes,Insider-led; confirm close date,Partial
+C006,Hudson's Bay Company,HBC,2019-06-10,Richard Baker-led consortium incl Rhone Capital,Consortium,Added,Added as D024,Y
 C007,AltaGas Canada,ACI,2019-10-21,PSP Investments + Alberta Teachers' Retirement Fund,Pension,Yes,Regulated utility; sources disagree on deal value,Y
 C008,IPL Plastics,IPLP,2020-07-29,Madison Dearborn Partners with CDPQ,PE,Yes,C$10.00/share; EV C$981M; completed Oct 2020,Y
-C009,Dorel Industries,DII.B,2020-11,Cerberus-led consortium,PE,Yes,Deal failed - from memory; confirm,N
-C010,Atlantic Power,ATP,2021-01,I Squared Capital,Infrastructure,Check,From memory - confirm,N
-C011,Inter Pipeline,IPL,2021,Brookfield Infrastructure,Infrastructure,Check,Contested vs Pembina - from memory; confirm,N
+C009,Dorel Industries,DII.B,2020-11,Cerberus-led consortium,PE,Added,Added as D025,Y
+C010,Atlantic Power,ATP,2021-01,I Squared Capital,Infrastructure,Added,Added as D026,Y
+C011,Inter Pipeline,IPL,2021,Brookfield Infrastructure,Infrastructure,Added,Added as D027,Y
 C012,Intertape Polymer Group,ITP,2022-03-08,Clearlake Capital,PE,Yes,C$40.50/share; EV ~US$2.6B; completed 2022-06-28,Y
-C013,Recipe Unlimited,RECP,2022,Fairfax Financial + founders,Holding company,Check,Decide if Fairfax counts as financial buyer,N
+C013,Recipe Unlimited,RECP,2022,Fairfax Financial + founders,Holding company,Added,Added as D028,Y
 C014,Magnet Forensics,MAGT,2023-01-20,Thoma Bravo,PE,Yes,~C$1.8B; merged into Thoma Bravo's Grayshift,Y
 C015,Absolute Software,ABST,2023-05-11,Crosspoint Capital Partners,PE,Yes,EV ~US$870M,Y
 C016,ABC Technologies,ABCT,2023-09-05,Apollo funds,PE,Yes,Buyer from memory - confirm,Partial
@@ -20,13 +20,13 @@ C018,Neighbourly Pharmacy,NBLY,2023-10-03,Persistence Capital Partners,PE,Yes,Co
 C019,Q4 Inc,QFOR,2023-11-13,Sumeru Equity Partners,PE,Yes,C$6.05/share,Y
 C020,Nuvei,NVEI,2024-04-01,Advent International,PE,Yes,Logged as D001,Y
 C021,Heroux-Devtek,HRX,2024,Platinum Equity,PE,Yes,~C$1.35B; confirm dates,Partial
-C022,Sleep Country Canada,ZZZ,2024,Fairfax Financial,Holding company,Check,Same Fairfax question,N
+C022,Sleep Country Canada,ZZZ,2024,Fairfax Financial,Holding company,Added,Added as D029,Y
 C023,Innergex Renewable Energy,INE,2025-02,CDPQ,Pension,Yes,Confirm terms,Partial
-C024,Converge Technology Solutions,CTS,2025,H.I.G. Capital,PE,Check,From memory - confirm,N
+C024,Converge Technology Solutions,CTS,2025,H.I.G. Capital,PE,Added,Added as D030,Y
 C025,Dentalcorp,DNTL,2025-09-26,GTCR,PE,Yes,~33% premium; price above 52-week high; EV ~C$3.3B,Y
 C026,STEP Energy Services,STEP,2025-10-17,ARC Energy Fund 8 (ARC Financial),PE,Yes,C$5.50/share; 29% premium; first proposal 2025-09-25,Y
 C027,GDI Integrated Facility Services,GDI,2025-12-23,Birch Hill Equity Partners + founder Claude Bigras,PE,Yes,C$36.60/share; ~C$862M; closed 2026-03-02,Y
-C028,Titanium Transportation Group,TTNM,2026-01-15,Purchaser with rolling shareholders,Unknown,Check,C$2.22/share; 41% premium; confirm buyer,Partial
+C028,Titanium Transportation Group,TTNM,2026-01-15,Purchaser with rolling shareholders,Unknown,Added,Added as D031,Y
 C029,Information Services Corp,ISC,2026-05-19,Plenary Americas,Infrastructure,Yes,C$51.00/share; EV C$1.2B; premium vs pre-strategic-review price,Y
 C030,Kneat.com,KSI,2026-06-08,Thoma Bravo,PE,Yes,C$6.50/share; 40% premium; ~C$650M,Y
 C031,Boralex,BLX,2026,Unknown,Unknown,Check,~C$9B take-private per law firm note; confirm buyer and date,Partial

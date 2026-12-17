@@ -81,6 +81,10 @@ def implied_irrs(df, hy, baa, growth=0.03, kd_override=None):
             rec["status"] = "controlling holder (squeeze-out, LBO framing does not apply)"
             rows.append(rec)
             continue
+        if r["buyer_type"] == "Holding company":
+            rec["status"] = "holding company (permanent capital, no fund hurdle to test)"
+            rows.append(rec)
+            continue
         need = ["ebitda_m", "capex_m", "shares_out_m", "offer_price", "total_debt_m", "cash_m"]
         if kd is None or r[need].isna().any() or pd.isna(r["fx_to_fin"]) or r["ebitda_m"] <= 0:
             rec["status"] = "insufficient data"

@@ -75,7 +75,7 @@ function route() {
   tip.hidden = true; slots = []; onResize = null;
   if (v === "radar") { setNav("radar"); viewRadar(); document.title = "TakePrivate Radar: which TSX companies could a buyer take private?"; }
   else if (v === "company") { setNav("radar"); viewCompany(parts[1]); }
-  else if (v === "deals") { setNav("deals"); viewDeals(); document.title = "Canadian take-private deals, 2016–2026 | TakePrivate Radar"; }
+  else if (v === "deals") { setNav("deals"); viewDeals(); document.title = "Canadian take-private deals, 2017–2026 | TakePrivate Radar"; }
   else if (v === "findings") { setNav("findings"); viewFindings(); document.title = "Findings | TakePrivate Radar"; }
   else if (v === "method") { setNav("method"); viewMethod(); document.title = "Method and limits | TakePrivate Radar"; }
   else { $main.innerHTML = `<p class="error">There's no page at this address. <a href="#">Go to the radar</a>.</p>`; }
@@ -114,7 +114,7 @@ function viewRadar() {
   <div class="hero">
     <div>
       <h1>Which TSX companies could a buyer take private?</h1>
-      <p class="dek">Every non-financial company in the S&amp;P/TSX Composite, run through the buyout math that private equity, pension and infrastructure funds use, and checked against ${S.deals.length} Canadian take-privates since 2016.</p>
+      <p class="dek">Every non-financial company in the S&amp;P/TSX Composite, run through the buyout math that private equity, pension and infrastructure funds use, and checked against ${S.deals.length} Canadian take-privates since 2017.</p>
       <dl class="facts">
         <div><dt>Companies ranked</dt><dd>${m.n_ranked}</dd></div>
         <div><dt>Median premium, arm's-length deals</dt><dd>${pct(m.median_premium)}</dd></div>
@@ -312,7 +312,7 @@ function numbersBlock(c) {
 function viewDeals() {
   const d = [...S.deals].sort((a, b) => (b.announce_date || "").localeCompare(a.announce_date || ""));
   const s = S.an;
-  $main.innerHTML = `<section><h1 style="max-width:18ch">Canadian take-privates, 2016 to 2026</h1>
+  $main.innerHTML = `<section><h1 style="max-width:18ch">Canadian take-privates, 2017 to 2026</h1>
   <p class="dek" style="max-width:60ch">${d.length} deals where a private equity, pension or infrastructure buyer agreed to take a TSX-listed company private (one, Capital Power, is still pending). Each has its terms from the deal documents and the target's last annual report before the news broke.</p>
   <dl class="stats"><div><dt>Median premium</dt><dd>${pct(s.premium.median)}</dd></div><div><dt>Median EV / EBITDA paid, reported</dt><dd>${mult(s.ev_ebitda_std_paid.median)}</dd></div><div><dt>Same, on company-adjusted EBITDA</dt><dd>${mult(s.ev_ebitda_adj_paid.median)}</dd></div><div><dt>Management rolled equity</dt><dd>${pct(s.rollover_share)}</dd></div><div><dt>Median days to close</dt><dd>${Math.round(s.days_to_close.median)}</dd></div></dl>
   <div class="table-scroll" style="margin-top:24px"><table id="deal-table"><thead><tr><th>Company</th><th>Announced</th><th>Buyer</th><th class="num">Premium</th><th class="num">EV / EBITDA paid</th><th class="num">On adjusted EBITDA</th><th class="num">Growth needed</th><th>Outcome</th></tr></thead><tbody>
@@ -363,9 +363,9 @@ function viewFindings() {
 
   <section class="finding"><div><h2>A third over the market price, with a wide spread</h2>
   <p>The median premium to the unaffected share price was <b>${pct(s.premium.median)}</b>, and the middle half of deals fell between ${pct(s.premium.p25)} and ${pct(s.premium.p75)}.</p>
-  <p>Buyers that already controlled the company paid a median ${pct(ctrl.controlling.median)} (${ctrl.controlling.n} deals), against ${pct(ctrl.other.median)} for everyone else. Minority holders have less leverage when the buyer already owns most of the votes.</p></div>
+  <p>Buyers that already controlled the company paid a median ${pct(ctrl.controlling.median)} (${ctrl.controlling.n} deals), against ${pct(ctrl.other.median)} for everyone else. ${ctrl.controlling.median < ctrl.other.median ? "Minority holders have less leverage when the buyer already owns most of the votes." : "Control did not buy a discount: Canadian rules (MI 61-101) give the minority a separate vote and an independent valuation, and at Hudson's Bay activist pressure and a rival bid lifted the price from C$9.45 to C$11.00."}</p></div>
   <div class="chart"><p class="chart-title">Premium to the unaffected share price</p>
-  ${slot((w) => dotRows(prem.map((x) => ({ label: shortName(x.company), a: x.premium, color: BUYER_VAR[x.archetype] })), { w, domain: [0, 1.6], ticks: [0, 0.4, 0.8, 1.2, 1.6], fmt: (v) => pct(v), refs: [{ x: s.premium.median, label: `Median ${pct(s.premium.median)}` }], aLabel: "premium" }))}
+  ${slot((w) => dotRows(prem.map((x) => ({ label: shortName(x.company), a: x.premium, color: BUYER_VAR[x.archetype] || "var(--ink-3)" })), { w, domain: [0, 1.6], ticks: [0, 0.4, 0.8, 1.2, 1.6], fmt: (v) => pct(v), refs: [{ x: s.premium.median, label: `Median ${pct(s.premium.median)}` }], aLabel: "premium" }))}
   ${dataTable(["Deal", "Buyer", "Premium", "Buyer already held"], prem.map((x) => [esc(x.company), esc(x.buyer_type), pct(x.premium), ok(x.buyer_prior_stake_pct) ? x.buyer_prior_stake_pct + "%" : "–"]))}</div></section>
 
   <section class="finding"><div><h2>Some deals were priced in before they were signed</h2>
@@ -428,6 +428,7 @@ function viewMethod() {
   <li>Controlled companies: a family or founder with voting control can block any deal regardless of price.</li></ul>
   <h2>Sources</h2>
   <ul><li>Deal terms: company and buyer press releases, management information circulars and law-firm deal notes; each deal links its source.</li>
+  <li>Which deals count: announced take-privates of TSX-listed companies by a financial buyer or a buyer group, including one that failed at the shareholder vote (Dorel) and one still pending (Capital Power). The implied-return and required-growth figures leave out squeeze-outs by a holder that already owned more than half, and Fairfax's two deals, because a permanent-capital holding company has no fund hurdle to test. Fields that could not be found in a primary or reputable source are left blank, never estimated.</li>
   <li>Pre-deal financials: annual reports, SEC filings and earnings releases; recent deals and the live universe use Yahoo Finance's standardized statements.</li>
   <li>Credit and rates: ICE BofA US High Yield series and Moody's Baa yield via FRED; USD/CAD and the overnight rate from the Bank of Canada.</li></ul>
   <p>The code, data and tests are on <a href="https://github.com/Mcolomby3/takeprivate-radar">GitHub</a>.</p></section>`;

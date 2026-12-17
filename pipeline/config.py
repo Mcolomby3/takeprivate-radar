@@ -24,6 +24,7 @@ BUYERS = {
 # How buyer_type values in deals.csv map onto the archetypes above.
 BUYER_TYPE_MAP = {
     "PE": "PE", "Consortium": "PE", "PE + Pension": "PE",
+    "Holding company": "Holding company",  # Fairfax-style permanent capital: no fund hurdle, kept out of archetype stats
     "Pension": "Pension", "Infrastructure": "Infrastructure",
 }
 

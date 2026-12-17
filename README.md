@@ -4,22 +4,22 @@
 
 Which TSX-listed companies could a private equity, pension or infrastructure fund take private, and at what price?
 
-The radar scores every non-financial company in the S&P/TSX Composite on the same buyout math financial buyers use, and checks the method against a hand-built database of Canadian take-privates from 2016 to 2026.
+The radar scores every non-financial company in the S&P/TSX Composite on the same buyout math financial buyers use, and checks the method against a hand-built database of Canadian take-privates from 2017 to 2026.
 
 ## What's on the site
 
 - **Radar and ranking**: every ranked company scored 0 to 100, with the EBITDA growth a PE buyer would need at a typical premium, how far above today's price the best-fit buyer could go, and how often the debt breaks a covenant in a Monte Carlo simulation.
 - **Company pages**: a live LBO you can change (buyer type, premium, growth, credit conditions, exit multiple), a 10,000-path Monte Carlo of the equity IRR, and a comparison with past targets.
-- **Deal database**: 23 Canadian take-privates with terms from the deal documents and the target's last annual report before the news broke.
+- **Deal database**: 31 Canadian take-privates (including one that failed at the vote and one pending) with terms from the deal documents and the target's last annual report before the news broke.
 - **Findings**: what the deals show, including the growth buyers had to underwrite, reported vs adjusted EBITDA multiples, premiums, pre-signing run-ups and an approximate backtest.
 - **Method**: every assumption, data rule and limitation.
 
 ## Findings (as of December 2026)
 
-- At the prices they paid, PE buyers needed EBITDA to grow a median **15.7% a year** to earn 20%, under a plain LBO with margins held flat and an exit at the multiple paid. Infrastructure and pension buyers, with lower hurdles and longer holds, needed far less.
-- Buyers paid a median **15.4x** EBITDA built from the financial statements, but **13.3x** on the companies' own adjusted EBITDA.
-- Median premium to the unaffected price: **34%**.
-- Approximate backtest: past targets, scored with their pre-deal numbers, rank at a median **80th percentile** of today's universe; ranking by cheapest EV/EBITDA puts them at the 42nd. Small sample (10 deals) and not point-in-time; see the Method page.
+- At the prices they paid, PE buyers needed EBITDA to grow a median **14.8% a year** (12 deals) to earn 20%, under a plain LBO with margins held flat and an exit at the multiple paid. Infrastructure and pension buyers, with lower hurdles and longer holds, needed far less.
+- Buyers paid a median **13.8x** EBITDA built from the financial statements, but **13.0x** on the companies' own adjusted EBITDA.
+- Median premium to the unaffected price: **36%**.
+- Approximate backtest: past targets, scored with their pre-deal numbers, rank at a median **80th percentile** of today's universe; ranking by cheapest EV/EBITDA puts them at the 52nd. 47% land in the top fifth, against 20% by chance. Small sample (17 deals) and not point-in-time; see the Method page.
 
 ## How it works
 
