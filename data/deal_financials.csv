@@ -1,2 +1,9 @@
 deal_id,ticker,snapshot_date,fiscal_period_end,filing_date,currency,revenue_m,ebitda_m,operating_cash_flow_m,capex_m,lease_principal_m,fcf_m,total_debt_m,lease_liabilities_m,cash_m,shares_out_m,share_price_snapshot,price_52w_high,insider_pct,analyst_count,source_url
-D001,NVEI,2024-03-15,2023-12-31,2024-03-05,USD,1189.9,254.9,263.0,55.1,5.7,202.2,1248.3,12.3,170.4,139.4,21.76,,54.6,,https://www.sec.gov/Archives/edgar/data/1765159/000176515924000007/nvei-20231231.htm
+D001,NVEI,2024-03-15,2023-12-31,2024-03-05,USD,1189.9,253.3,263.0,55.1,5.7,202.2,1248.3,12.3,170.4,139.4,21.76,,54.6,,https://www.sec.gov/Archives/edgar/data/1765159/000176515924000007/nvei-20231231.htm
+[ -n "$(tail -c1 data/deal_financials.csv)" ] && echo >> data/deal_financials.csv
+cat >> data/deal_financials.csv << 'EOF'
+D002,IPLP,2020-05-15,2019-12-31,2020-03-11,USD/CAD,605.1,,89.3,,,,,,,55.5,3.95,,,,https://www.irishtimes.com/business/manufacturing/revenue-falls-at-ipl-plastics-but-earnings-rise-on-increased-margins-1.4200947
+D003,ITP,2022-03-07,2020-12-31,2021-03-12,USD/CAD,1213.0,179.6,179.6,47.7,,,,,16.5,59.0,22.25,,,,https://www.sec.gov/Archives/edgar/data/880224/000088022421000010/earningsrelease12312020.htm
+D004,ABST,2023-05-10,2022-06-30,2022-08-23,USD,197.3,18.0,39.8,1.8,4.0,34.0,265.9,11.3,63.7,51.1,8.58,,,,https://www.sec.gov/Archives/edgar/data/1071058/000107105822000056/absolute_pressreleasexq4an.htm
+D005,QFOR,2023-11-10,2022-12-31,2023-03-01,USD/CAD,56.1,-33.6,-32.2,0.8,,,0,,21.5,40.2,4.45,,34.1,,https://www.businesswire.com/news/home/20230301005363/en
+EOF

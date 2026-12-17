@@ -139,6 +139,30 @@ things easier or harder.
 - Small sample: the number of Canadian deals is limited, so results come
   with real uncertainty. Report it honestly.
 - IFRS 16: lease treatment must be identical across every company.
-- Some targets attract competing bids from strategic buyers. Record
-  the deal as a financial-buyer announcement even if a strategic buyer
-  later wins.
+- Some targets attract competing bids from strategic buyers. Record  
+the deal as a financial-buyer announcement even if a strategic buyer  
+later wins.
+
+cat >> [notes.md](http://notes.md) << 'EOF'
+
+## Data rules (v1)
+
+- Snapshot date = the unaffected date from the deal documents: the last trading day before the first media report, strategic review announcement, or deal announcement, whichever came first.
+
+- Financials = the latest ANNUAL report filed before the snapshot date. No quarterly trailing-12-month figures in v1. Known cost: data can be up to ~15 months old.
+
+- EBITDA = IFRS operating profit + depreciation (incl. right-of-use assets) + amortization of intangibles. Excludes amortization of contract or contract-acquisition assets. Company "adjusted EBITDA" goes in notes only.
+
+- FCF = operating cash flow - capex (PP&E + intangibles) - lease principal payments. Left blank if lease principal isn't disclosed separately.
+
+- Debt excludes leases. Leases go in lease_liabilities_m.
+
+- Cash = cash and equivalents only. Excludes restricted, segregated or merchant funds and short-term investments.
+
+- deal_financials currency "USD/CAD" = financials in USD, share price in CAD.
+
+- Undisturbed prices calculated from a stated (rounded) premium are marked "derived" in notes.
+
+- Blank = not found. Never guess.
+
+EOF
