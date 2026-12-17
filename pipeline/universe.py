@@ -12,7 +12,13 @@ import pandas as pd
 
 from .common import DATA, market_series
 
-EXCLUDE_SECTORS = {"Financials", "Real Estate", "Financial Services"}
+EXCLUDE_SECTORS = {"Financials", "Real Estate"}
+YF_TO_GICS = {"Basic Materials": "Materials", "Consumer Cyclical": "Consumer Discretionary",
+              "Consumer Defensive": "Consumer Staples", "Healthcare": "Health Care", "Technology": "Information Technology",
+              "Financial Services": "Financials", "Communication Services": "Communication Services",
+              "Energy": "Energy", "Industrials": "Industrials", "Utilities": "Utilities", "Real Estate": "Real Estate"}
+EBITDA_CHECK_GAP = 0.5      # flag if statement EBITDA differs from Yahoo trailing EBITDA by more than 50%
+STALE_DAYS = 10
 
 
 def latest(stmt, *names):
@@ -66,8 +72,18 @@ def standardize(rec, fx_usdcad):
         a, _ = latest(bs, "Long Term Capital Lease Obligation")
         b, _ = latest(bs, "Current Capital Lease Obligation")
         leases = (a or 0) + (b or 0) if (a is not None or b is not None) else None
+    flags = []
     debt = total_debt - (leases or 0.0) if total_debt is not None else None
+    if debt is None and not any(k in bs for k in ("Total Debt", "Long Term Debt", "Current Debt")):
+        debt, _ = 0.0, flags.append("no debt reported (taken as zero)")
     cash, _ = latest(bs, "Cash And Cash Equivalents", "Cash Financial")
+    if cash is None:
+        cash, k = latest(bs, "Cash Cash Equivalents And Short Term Investments")
+        if cash is not None:
+            flags.append("cash includes short-term investments")
+        elif "Cash And Cash Equivalents" in bs or "Cash Cash Equivalents And Short Term Investments" in bs:
+            cash = 0.0
+            flags.append("cash not reported (taken as zero)")
 
     price_ccy, fin_ccy = info.get("currency") or "CAD", info.get("financialCurrency") or "CAD"
     price = px.get("last") or info.get("currentPrice") or info.get("regularMarketPrice")
@@ -78,6 +94,13 @@ def standardize(rec, fx_usdcad):
     elif price_ccy == "USD" and fin_ccy == "CAD" and fx_usdcad:
         conv = fx_usdcad
     m = 1e6
+    shares_bs, _ = latest(bs, "Ordinary Shares Number", "Share Issued")
+    if not mcap and price and shares_bs:
+        mcap = shares_bs * price
+        flags.append("market cap from balance-sheet share count")
+    elif mcap and price and shares_bs and shares_bs > 1.2 * mcap / price:
+        mcap = shares_bs * price
+        flags.append("market cap rebuilt from balance-sheet share count (all classes)")
     row = dict(
         yahoo=rec["yahoo"], name=info.get("longName") or info.get("shortName"),
         yf_sector=info.get("sector"), yf_industry=info.get("industry"),
@@ -104,6 +127,7 @@ def standardize(rec, fx_usdcad):
         vol_1y=px.get("vol_1y"), ret_1y=px.get("ret_1y"), adv_value_m=px.get("adv_value_m"),
         dividend_yield=info.get("dividendYield"), revenue_growth=info.get("revenueGrowth"),
         target_mean_price=info.get("targetMeanPrice"), price_date=px.get("last_date"), pulled=rec.get("pulled"),
+        data_flags="; ".join(flags),
     )
     r = row
     if r["market_cap_m"] is not None and r["debt_ex_leases_m"] is not None and r["cash_m"] is not None:
@@ -131,15 +155,22 @@ def build():
         if not p.exists():
             continue
         r = standardize(json.loads(p.read_text()), fx_last)
-        r.update(ticker=c["ticker"], company=c.get("company"), gics_sector=c.get("gics_sector"),
-                 gics_industry=c.get("gics_industry"))
+        yf_gics = YF_TO_GICS.get(r.get("yf_sector"))
+        r.update(ticker=c["ticker"], company=r.get("name") or c.get("company"),
+                 gics_sector=yf_gics or c.get("gics_sector"), gics_industry=r.get("yf_industry") or c.get("gics_industry"),
+                 wiki_name=c.get("company"), wiki_sector=c.get("gics_sector"))
         rows.append(r)
     df = pd.DataFrame(rows)
-    gics = df["gics_sector"] if "gics_sector" in df else pd.Series(None, index=df.index, dtype=object)
-    sector = gics.fillna(df["yf_sector"])
-    df["excluded_reason"] = np.where(sector.isin(EXCLUDE_SECTORS), "Financial or real estate",
-                            np.where(df["ebitda_m"].isna(), "No EBITDA data",
-                            np.where(df["ebitda_m"] <= 0, "Negative EBITDA", "")))
+    sector = df["gics_sector"]
+    last = pd.to_datetime(df["price_date"]).max()
+    stale = (last - pd.to_datetime(df["price_date"])).dt.days > STALE_DAYS
+    gap = (df["ebitda_m"] / df["yf_ebitda_m"] - 1).abs()
+    bad_ebitda = (df["yf_ebitda_m"] > 0) & (gap > EBITDA_CHECK_GAP)
+    df["excluded_reason"] = np.select(
+        [sector.isin(EXCLUDE_SECTORS), stale, df["ebitda_m"].isna(), df["ebitda_m"] <= 0, bad_ebitda],
+        ["Financial or real estate", "No recent trading (likely acquired or delisted)", "No EBITDA data",
+         "Negative EBITDA", "Data check: statement EBITDA differs >50% from trailing EBITDA (business changed since last annual report?)"],
+        default="")
     df["in_model"] = df["excluded_reason"] == ""
     df.to_csv(DATA / "universe.csv", index=False)
     return df

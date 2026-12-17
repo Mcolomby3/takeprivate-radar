@@ -77,6 +77,10 @@ def implied_irrs(df, hy, baa, growth=0.03, kd_override=None):
         arche = config.BUYER_TYPE_MAP.get(r["buyer_type"], "PE")
         kd, src = (kd_override, "test override") if kd_override else cost_of_debt_on(r["announce_date"], hy, baa)
         rec.update(archetype=arche, cost_of_debt=kd, cost_of_debt_source=src)
+        if r["buyer_prior_stake_pct"] > 50:
+            rec["status"] = "controlling holder (squeeze-out, LBO framing does not apply)"
+            rows.append(rec)
+            continue
         need = ["ebitda_m", "capex_m", "shares_out_m", "offer_price", "total_debt_m", "cash_m"]
         if kd is None or r[need].isna().any() or pd.isna(r["fx_to_fin"]) or r["ebitda_m"] <= 0:
             rec["status"] = "insufficient data"
@@ -95,6 +99,9 @@ def implied_irrs(df, hy, baa, growth=0.03, kd_override=None):
             for g in (0.0, 0.06):
                 co.growth = g
                 rec[f"implied_irr_{label}_g{int(g*100)}"] = lbo.irr_at_price(co, b, co.price, kd)
+            co.growth = growth
+            rec[f"required_growth_{label}"] = lbo.required_growth(co, b, co.price, kd)
+            rec[f"hurdle_{label}"] = b.hurdle
         rec["status"] = "ok"
         rows.append(rec)
     return pd.DataFrame(rows)
@@ -106,6 +113,21 @@ def stats(s):
         return dict(n=0)
     return dict(n=int(s.size), median=float(s.median()), mean=float(s.mean()), p25=float(s.quantile(.25)),
                 p75=float(s.quantile(.75)), min=float(s.min()), max=float(s.max()))
+
+
+def revealed_hurdles(e):
+    """Median IRR buyers accepted at the prices they paid, under the same plain model the radar uses
+    (3% growth, exit at entry multiple, credit conditions of the day). Arm's-length deals only."""
+    out = {}
+    if "implied_irr_std" not in e:
+        return out
+    ok = e[e["status"] == "ok"]
+    allv = ok["implied_irr_std"].dropna()
+    for k, g in ok.groupby("archetype"):
+        v = g["implied_irr_std"].dropna()
+        out[k] = dict(n=int(v.size), median=float(v.median()) if v.size else None)
+    out["all"] = dict(n=int(allv.size), median=float(allv.median()) if allv.size else None)
+    return out
 
 
 def summarize(e):
@@ -128,6 +150,11 @@ def summarize(e):
         buyer_types=e["buyer_type"].value_counts().to_dict(),
         implied_irr_std_by_archetype={k: stats(g["implied_irr_std"]) for k, g in e.groupby("archetype")} if "implied_irr_std" in e else {},
         implied_irr_adj_by_archetype={k: stats(g["implied_irr_adj"]) for k, g in e.groupby("archetype")} if "implied_irr_adj" in e else {},
+        required_growth_std_by_archetype={k: stats(g["required_growth_std"]) for k, g in e.groupby("archetype")} if "required_growth_std" in e else {},
+        required_growth_adj_by_archetype={k: stats(g["required_growth_adj"]) for k, g in e.groupby("archetype")} if "required_growth_adj" in e else {},
+        revealed_hurdle=revealed_hurdles(e),
+        premium_by_sector=by("gics_sector", "premium"),
+        deals_by_sector=e["gics_sector"].value_counts().to_dict(),
         fcf_yield_undisturbed=stats(e["fcf_yield_undisturbed"]), net_leverage=stats(e["net_leverage"]),
         vs_52w_high=stats(e["vs_52w_high"]),
     )
@@ -154,9 +181,11 @@ if __name__ == "__main__":
     e, s = run(kd_override=a.test_kd, write=a.test_kd is None)
     pd.set_option("display.width", 220)
     show = ["deal_id", "ticker", "buyer_type", "premium", "leak_runup", "ev_ebitda_std_paid", "ev_ebitda_adj_paid",
-            "implied_irr_std", "implied_irr_adj", "status"]
+            "implied_irr_std", "implied_irr_adj", "required_growth_std", "required_growth_adj", "status"]
     print(e[[c for c in show if c in e]].round(3).to_string(index=False))
     print("\nmedian premium", round(s["premium"]["median"], 3), "| by buyer", {k: round(v.get("median", np.nan), 3) for k, v in s["premium_by_buyer"].items()})
     print("median std multiple", round(s["ev_ebitda_std_paid"].get("median", np.nan), 1), "vs adjusted", round(s["ev_ebitda_adj_paid"].get("median", np.nan), 1))
     print("implied IRR (std) by archetype", {k: round(v.get("median", np.nan), 3) for k, v in s["implied_irr_std_by_archetype"].items()})
     print("implied IRR (adj) by archetype", {k: round(v.get("median", np.nan), 3) for k, v in s["implied_irr_adj_by_archetype"].items()})
+    print("revealed hurdle", s["revealed_hurdle"])
+    print("required growth std", {k: round(v.get("median", np.nan), 3) for k, v in s["required_growth_std_by_archetype"].items()})

@@ -50,3 +50,12 @@ SECTOR_EBITDA_VOL = {
     "industrial": 0.16, "consumer": 0.15, "energy": 0.28, "healthcare": 0.10,
     "transport": 0.18, "materials": 0.25,
 }
+
+# Which buyer archetypes are realistic for a company.
+# PE: any company. Infrastructure funds: essential, long-life assets (by Yahoo industry).
+# Pension funds: infrastructure-type assets or stable businesses (de-levered volatility <= PENSION_MAX_ASSET_VOL).
+INFRA_INDUSTRIES = {"Oil & Gas Midstream", "Railroads", "Waste Management", "Telecom Services",
+                    "Utilities - Diversified", "Utilities - Independent Power Producers", "Utilities - Regulated Electric",
+                    "Utilities - Regulated Gas", "Utilities - Renewable", "Utilities - Regulated Water",
+                    "Airports & Air Services", "Marine Shipping"}
+PENSION_MAX_ASSET_VOL = 0.20

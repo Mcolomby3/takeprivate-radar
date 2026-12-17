@@ -50,6 +50,10 @@ def clean(o):
         return {k: clean(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):
         return [clean(v) for v in o]
+    if o is pd.NaT or o is None:
+        return None
+    if isinstance(o, pd.Timestamp):
+        return o.date().isoformat()
     if hasattr(o, "item"):
         o = o.item()
     if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):

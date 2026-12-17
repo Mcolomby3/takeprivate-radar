@@ -142,3 +142,26 @@ def headroom(co, buyer, cost_of_debt):
     """Max affordable price vs current price: +0.30 means a buyer could pay 30% more."""
     p = max_price(co, buyer, cost_of_debt)
     return None if p is None else p / co.price - 1.0
+
+
+def required_growth(co, buyer, price, cost_of_debt, lo=-0.20, hi=0.60):
+    """Reverse LBO: the constant annual EBITDA growth a buyer must believe to earn
+    its hurdle IRR at `price`. None if even `hi` growth is not enough."""
+    import copy
+    c = copy.copy(co)
+    def f(g):
+        c.growth = g
+        return irr_at_price(c, buyer, price, cost_of_debt) - buyer.hurdle
+    if f(hi) < 0:
+        return None
+    if f(lo) >= 0:
+        return lo
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if f(mid) >= 0:
+            hi = mid
+        else:
+            lo = mid
+        if hi - lo < 1e-5:
+            break
+    return hi

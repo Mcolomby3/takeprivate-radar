@@ -1,0 +1,222 @@
+ticker,company,gics_sector,gics_industry,yahoo
+VNP,5N Plus Inc.,Materials,Chemicals,VNP.TO
+ABRA,AbraSilver Resource Corp.,Materials,Metals & Mining,ABRA.TO
+AAV,Advantage Energy Ltd.,Energy,Oil & Gas Exploration and Production,AAV.TO
+ARE,Aecon Group Inc.,Industrials,Construction & Engineering,ARE.TO
+AEM,Agnico Eagle Mines Limited,Materials,Metals & Mining,AEM.TO
+AC,Air Canada,Industrials,Transportation,AC.TO
+AGI,Alamos Gold Inc.,Materials,Metals & Mining,AGI.TO
+AQN,Algonquin Power & Utilities Corp.,Utilities,Regulated Utilities,AQN.TO
+ATD,Alimentation Couche-Tard Inc.,Consumer Discretionary,Specialty Retail,ATD.TO
+AAUC,Allied Gold Corporation,Materials,Metals & Mining,AAUC.TO
+AP.UN,Allied Properties Real Estate Investment Trust,Real Estate,REITs,AP-UN.TO
+ALA,AltaGas Ltd.,Energy,Oil & Gas Storage/Transport,ALA.TO
+AIF,Altus Group Limited,Real Estate,Real Estate,AIF.TO
+USA,Americas Gold And Silver Corporation,Materials,Metals & Mining,USA.TO
+ARX,ARC Resources Ltd.,Energy,Oil & Gas Exploration and Production,ARX.TO
+ARIS,Aris Mining Corporation,Materials,Metals & Mining,ARIS.TO
+ATZ,Aritzia Inc.,Consumer Discretionary,Specialty Retail,ATZ.TO
+ACO.X,ATCO Ltd.,Utilities,Regulated Utilities,ACO-X.TO
+ATH,Athabasca Oil Corporation,Energy,Oil & Gas Exploration and Production,ATH.TO
+ATRL,AtkinsRéalis Group Inc.,Industrials,Construction & Engineering,ATRL.TO
+ATS,ATS Corporation,Industrials,Industrial Products,ATS.TO
+ASM,Avino Silver & Gold Mines Ltd.,Materials,Metals & Mining,ASM.TO
+AYA,Aya Gold & Silver Inc.,Materials,Metals & Mining,AYA.TO
+BTO,B2Gold Corp.,Materials,Metals & Mining,BTO.TO
+BDGI,Badger Infrastructure Solutions Ltd.,Industrials,Construction & Engineering,BDGI.TO
+BMO,Bank of Montreal,Financials,Banks,BMO.TO
+BNS,Bank of Nova Scotia,Financials,Banks,BNS.TO
+ABX,Barrick Gold Corporation,Materials,Metals & Mining,ABX.TO
+BHC,Bausch Health Companies Inc.,Healthcare,Pharmaceuticals,BHC.TO
+BTE,Baytex Energy Corp.,Energy,Oil & Gas Exploration and Production,BTE.TO
+BCE,BCE Inc.,Communication Services,Telecommunication Services,BCE.TO
+BIR,Birchcliff Energy Ltd.,Energy,Oil & Gas Exploration and Production,BIR.TO
+BDT,Bird Construction Inc.,Industrials,Construction & Engineering,BDT.TO
+BB,BlackBerry Limited,Information Technology,Software,BB.TO
+BEI.UN,Boardwalk Real Estate Investment Trust,Real Estate,REITs,BEI-UN.TO
+BBD.B,Bombardier Inc.,Industrials,Aerospace & Defense,BBD-B.TO
+BLX,Boralex Inc.,Energy,Renewable Energy Producers,BLX.TO
+BYD,Boyd Group Services Inc.,Consumer Discretionary,Personal Services,BYD.TO
+BAM,Brookfield Asset Management Ltd.,Financials,Asset Management,BAM.TO
+BBUC,Brookfield Business Corporation,Industrials,Conglomerates,BBUC.TO
+BN,Brookfield Corporation,Financials,Asset Management,BN.TO
+BIP.UN,Brookfield Infrastructure Partners L.P.,Utilities,Regulated Utilities,BIP-UN.TO
+BEP.UN,Brookfield Renewable Partners L.P.,Energy,Renewable Energy Producers,BEP-UN.TO
+DOO,BRP Inc.,Consumer Discretionary,Vehicles & Parts,DOO.TO
+CAE,CAE Inc.,Industrials,Aerospace & Defense,CAE.TO
+CCO,Cameco Corporation,Energy,Other Energy Sources,CCO.TO
+CAR.UN,Canadian Apartment Properties Real Estate Investment Trust,Real Estate,REITs,CAR-UN.TO
+CM,Canadian Imperial Bank of Commerce,Financials,Banks,CM.TO
+CNR,Canadian National Railway Company,Industrials,Transportation,CNR.TO
+CNQ,Canadian Natural Resources Limited,Energy,Oil & Gas Exploration and Production,CNQ.TO
+CP,Canadian Pacific Kansas City Limited,Industrials,Transportation,CP.TO
+CTC.A,Canadian Tire Corporation Limited,Consumer Discretionary,Specialty Retail,CTC-A.TO
+CU,Canadian Utilities Limited,Utilities,Regulated Utilities,CU.TO
+CPX,Capital Power Corporation,Utilities,Independent Power Producers,CPX.TO
+CS,Capstone Copper Corp.,Materials,Metals & Mining,CS.TO
+CJT,Cargojet Inc.,Industrials,Transportation,CJT.TO
+CCL.B,CCL Industries Inc.,Consumer Discretionary,Containers & Packaging,CCL-B.TO
+CLS,Celestica Inc.,Information Technology,Hardware & Equipment,CLS.TO
+CVE,Cenovus Energy Inc.,Energy,Integrated Oil & Gas,CVE.TO
+CG,Centerra Gold Inc.,Materials,Metals & Mining,CG.TO
+CEU,CES Energy Solutions Corp.,Energy,Oil & Gas Equipment & Services,CEU.TO
+GIB.A,CGI Inc.,Information Technology,Software,GIB-A.TO
+CSH.UN,Chartwell Retirement Residences,Real Estate,Real Estate,CSH-UN.TO
+CHP.UN,Choice Properties Real Estate Investment Trust,Real Estate,REITs,CHP-UN.TO
+CCA,Cogeco Communications Inc.,Communication Services,Telecommunication Services,CCA.TO
+CIGI,Colliers International Group Inc.,Real Estate,Real Estate,CIGI.TO
+CSU,Constellation Software Inc.,Information Technology,Software,CSU.TO
+CRR.UN,Crombie Real Estate Investment Trust,Real Estate,REITs,CRR-UN.TO
+CRT.UN,CT Real Estate Investment Trust,Real Estate,REITs,CRT-UN.TO
+CURA,"Curaleaf Holdings, Inc.",Healthcare,Pharmaceuticals,CURA.TO
+DFY,Definity Financial Corporation,Financials,Insurance,DFY.TO
+DML,Denison Mines Corp.,Energy,Other Energy Sources,DML.TO
+DSG,Descartes Systems Group Inc.,Information Technology,Software,DSG.TO
+DSV,Discovery Silver Corp.,Materials,Metals & Mining,DSV.TO
+DOL,Dollarama Inc.,Consumer Staples,Retailers - Staples,DOL.TO
+DIR.UN,Dream Industrial Real Estate Investment Trust,Real Estate,REITs,DIR-UN.TO
+DPM,Dundee Precious Metals Inc.,Materials,Metals & Mining,DPM.TO
+ELD,Eldorado Gold Corporation,Materials,Metals & Mining,ELD.TO
+EFN,Element Fleet Management Corp.,Industrials,Business Services,EFN.TO
+EMA,Emera Incorporated,Utilities,Regulated Utilities,EMA.TO
+EMP.A,Empire Company Limited,Consumer Staples,Retailers - Staples,EMP-A.TO
+ENB,Enbridge Inc.,Energy,Oil & Gas Storage/Transport,ENB.TO
+EDR,Endeavour Silver Corp.,Materials,Metals & Mining,EDR.TO
+EFR,Energy Fuels Inc.,Energy,Other Energy Sources,EFR.TO
+EQB,EQB Inc.,Financials,Banks,EQB.TO
+EFX,Equifax Inc.,Industrials,Consulting Services,EFX.TO
+EQX,Equinox Gold Corp.,Materials,Metals & Mining,EQX.TO
+ERO,Ero Copper Corp.,Materials,Metals & Mining,ERO.TO
+EIF,Exchange Income Corporation,Industrials,Transportation,EIF.TO
+FFH,Fairfax Financial Holdings Limited,Financials,Insurance,FFH.TO
+FTT,Finning International Inc.,Industrials,Industrial Distribution,FTT.TO
+FCR.UN,First Capital Real Estate Investment Trust,Real Estate,REITs,FCR-UN.TO
+AG,First Majestic Silver Corp.,Materials,Metals & Mining,AG.TO
+FM,First Quantum Minerals Ltd.,Materials,Metals & Mining,FM.TO
+FSV,FirstService Corporation,Real Estate,Real Estate,FSV.TO
+FTS,Fortis Inc.,Utilities,Regulated Utilities,FTS.TO
+FVI,Fortuna Mining Corp.,Materials,Metals & Mining,FVI.TO
+FNV,Franco-Nevada Corporation,Materials,Metals & Mining,FNV.TO
+FRU,Freehold Royalties Ltd.,Energy,Oil & Gas Exploration and Production,FRU.TO
+GMIN,G Mining Ventures Corp.,Materials,Metals & Mining,GMIN.TO
+WN,George Weston Limited,Consumer Staples,Retailers - Staples,WN.TO
+GFL,GFL Environmental Inc.,Industrials,Waste Management,GFL.TO
+GEI,Gibson Energy Inc.,Energy,Oil & Gas Storage/Transport,GEI.TO
+GIL,Gildan Activewear Inc.,Consumer Discretionary,Apparel & Accessories,GIL.TO
+GSY,goeasy Ltd.,Financials,Consumer Finance,GSY.TO
+GRT.UN,Granite Real Estate Investment Trust,Real Estate,REITs,GRT-UN.TO
+GWO,Great-West Lifeco Inc.,Financials,Insurance,GWO.TO
+HR.UN,H&R Real Estate Investment Trust,Real Estate,REITs,HR-UN.TO
+HWX,Headwater Exploration Inc.,Energy,Oil & Gas Exploration and Production,HWX.TO
+HBM,Hudbay Minerals Inc.,Materials,Metals & Mining,HBM.TO
+H,Hydro One Limited,Utilities,Regulated Utilities,H.TO
+IAU,I-80 Gold Corp.,Materials,Metals & Mining,IAU.TO
+IAG,iA Financial Corporation Inc.,Financials,Insurance,IAG.TO
+IMG,Iamgold Corporation,Materials,Metals & Mining,IMG.TO
+IGM,IGM Financial Inc.,Financials,Asset Management,IGM.TO
+IMO,Imperial Oil Limited,Energy,Integrated Oil & Gas,IMO.TO
+IFC,Intact Financial Corporation,Financials,Insurance,IFC.TO
+IPCO,International Petroleum Corporation,Energy,Oil & Gas Exploration and Production,IPCO.TO
+IIP.UN,InterRent Real Estate Investment Trust,Real Estate,REITs,IIP-UN.TO
+IVN,Ivanhoe Mines Ltd.,Materials,Metals & Mining,IVN.TO
+JWEL,Jamieson Wellness Inc.,Consumer Staples,Consumer Packaged Goods,JWEL.TO
+KNT,K92 Mining Inc.,Materials,Metals & Mining,KNT.TO
+KEL,Kelt Exploration Ltd.,Energy,Oil & Gas Exploration and Production,KEL.TO
+KEY,Keyera Corp.,Energy,Oil & Gas Storage/Transport,KEY.TO
+KMP.UN,Killam Apartment Real Estate Investment Trust,Real Estate,REITs,KMP-UN.TO
+KXS,Kinaxis Inc.,Information Technology,Software,KXS.TO
+K,Kinross Gold Corporation,Materials,Metals & Mining,K.TO
+LIF,Labrador Iron Ore Royalty Corporation,Materials,Steel,LIF.TO
+LB,Laurentian Bank of Canada,Financials,Banks,LB.TO
+LSPD,Lightspeed Commerce Inc.,Information Technology,Software,LSPD.TO
+LNR,Linamar Corporation,Consumer Discretionary,Vehicles & Parts,LNR.TO
+LAC,Lithium Americas Corp.,Materials,Metals & Mining,LAC.TO
+L,Loblaw Companies Limited,Consumer Staples,Retailers - Staples,L.TO
+LUG,Lundin Gold Inc.,Materials,Metals & Mining,LUG.TO
+LUN,Lundin Mining Corporation,Materials,Metals & Mining,LUN.TO
+MG,Magna International Inc.,Consumer Discretionary,Vehicles & Parts,MG.TO
+MFC,Manulife Financial Corporation,Financials,Insurance,MFC.TO
+MFI,Maple Leaf Foods Inc.,Consumer Staples,Consumer Packaged Goods,MFI.TO
+MDA,MDA Space Ltd.,Industrials,Aerospace & Defense,MDA.TO
+MX,Methanex Corporation,Materials,Chemicals,MX.TO
+MRU,Metro Inc.,Consumer Staples,Retailers - Staples,MRU.TO
+MAU,Montage Gold Corp.,Materials,Metals & Mining,MAU.TO
+MTL,Mullen Group Ltd.,Industrials,Transportation,MTL.TO
+,National Bank of Canada,Financials,Banks,NAN.TO
+NXE,NexGen Energy Ltd.,Energy,Other Energy Sources,NXE.TO
+NFI,NFI Group Inc.,Consumer Discretionary,Vehicles & Parts,NFI.TO
+NGEX,NGEx Minerals Ltd.,Materials,Metals & Mining,NGEX.TO
+NWC,North West Company Inc.,Consumer Staples,Retailers - Staples,NWC.TO
+NPI,Northland Power Inc.,Energy,Renewable Energy Producers,NPI.TO
+NG,NovaGold Resources Inc.,Materials,Metals & Mining,NG.TO
+NTR,Nutrien Ltd.,Materials,Agriculture,NTR.TO
+OGC,OceanaGold Corporation,Materials,Metals & Mining,OGC.TO
+ONEX,Onex Corporation,Financials,Asset Management,ONEX.TO
+OTEX,Open Text Corporation,Information Technology,Software,OTEX.TO
+OLA,Orla Mining Ltd.,Materials,Metals & Mining,OLA.TO
+OR,Osisko Gold Royalties Ltd.,Materials,Metals & Mining,OR.TO
+PAAS,Pan American Silver Corp.,Materials,Metals & Mining,PAAS.TO
+POU,Paramount Resources Ltd.,Energy,Oil & Gas Exploration and Production,POU.TO
+PXT,Parex Resources Inc.,Energy,Oil & Gas Exploration and Production,PXT.TO
+PPL,Pembina Pipeline Corporation,Energy,Oil & Gas Storage/Transport,PPL.TO
+PPTA,Perpetua Resources Corp.,Materials,Metals & Mining,PPTA.TO
+PET,Pet Valu Holdings Ltd.,Consumer Discretionary,Specialty Retail,PET.TO
+PEY,Peyto Exploration & Development Corp.,Energy,Oil & Gas Exploration and Production,PEY.TO
+POW,Power Corporation of Canada,Financials,Insurance,POW.TO
+PSK,PrairieSky Royalty Ltd.,Energy,Oil & Gas Exploration and Production,PSK.TO
+PBH,Premium Brands Holdings Corporation,Consumer Staples,Consumer Packaged Goods,PBH.TO
+PMZ.UN,Primaris Real Estate Investment Trust,Real Estate,REITs,PMZ-UN.TO
+QBR.B,Quebecor Inc.,Communication Services,Telecommunication Services,QBR-B.TO
+RBA,"RB Global, Inc.",Industrials,Specialty Business Services,RBA.TO
+QSR,Restaurant Brands International Inc.,Consumer Discretionary,Restaurants,QSR.TO
+RCH,Richelieu Hardware Ltd.,Consumer Discretionary,Home and Homeware,RCH.TO
+REI.UN,RioCan Real Estate Investment Trust,Real Estate,REITs,REI-UN.TO
+RCI.B,Rogers Communications Inc.,Communication Services,Telecommunication Services,RCI-B.TO
+RY,Royal Bank of Canada,Financials,Banks,RY.TO
+RUS,Russel Metals Inc.,Industrials,Industrial Distribution,RUS.TO
+SAP,Saputo Inc.,Consumer Staples,Consumer Packaged Goods,SAP.TO
+SEA,Seabridge Gold Inc.,Materials,Metals & Mining,SEA.TO
+SES,Secure Energy Services Inc.,Industrials,Waste Management,SES.TO
+SHOP,Shopify Inc.,Information Technology,Software,SHOP.TO
+SIA,Sienna Senior Living Inc.,Healthcare,Healthcare Providers & Services,SIA.TO
+SVM,Silvercorp Metals Inc.,Materials,Metals & Mining,SVM.TO
+SKE,Skeena Resources Limited,Materials,Metals & Mining,SKE.TO
+SRU.UN,SmartCentres Real Estate Investment Trust,Real Estate,REITs,SRU-UN.TO
+SOBO,South Bow Corporation,Energy,Oil & Gas Storage/Transport,SOBO.TO
+SII,Sprott Inc.,Financials,Asset Management,SII.TO
+SSRM,SSR Mining Inc.,Materials,Metals & Mining,SSRM.TO
+STN,Stantec Inc.,Industrials,Construction & Engineering,STN.TO
+SJ,Stella-Jones Inc.,Materials,Forest Products,SJ.TO
+SCR,Strathcona Resources Ltd.,Energy,Oil & Gas Exploration and Production,SCR.TO
+SLF,Sun Life Financial Inc.,Financials,Insurance,SLF.TO
+SU,Suncor Energy Inc.,Energy,Integrated Oil & Gas,SU.TO
+SPB,Superior Plus Corp.,Utilities,Regulated Utilities,SPB.TO
+TVE,Tamarack Valley Energy Ltd.,Energy,Oil & Gas Exploration and Production,TVE.TO
+TKO,Taseko Mines Limited,Materials,Metals & Mining,TKO.TO
+TRP,TC Energy Corporation,Energy,Oil & Gas Storage/Transport,TRP.TO
+TECK.B,Teck Resources Limited,Materials,Metals & Mining,TECK-B.TO
+T,Telus Corporation,Communication Services,Telecommunication Services,T.TO
+TVK,TerraVest Industries Inc.,Energy,Oil & Gas Equipment & Services,TVK.TO
+TFII,TFI International Inc.,Industrials,Transportation,TFII.TO
+TRI,Thomson Reuters Corporation,Industrials,Business Services,TRI.TO
+X,TMX Group Limited,Financials,Capital Markets,X.TO
+TPZ,Topaz Energy Corp.,Energy,Oil & Gas Storage/Transport,TPZ.TO
+TXG,Torex Gold Resources Inc.,Materials,Metals & Mining,TXG.TO
+TIH,Toromont Industries Ltd.,Industrials,Industrial Distribution,TIH.TO
+TD,Toronto-Dominion Bank,Financials,Banks,TD.TO
+TOU,Tourmaline Oil Corp.,Energy,Oil & Gas Exploration and Production,TOU.TO
+TA,TransAlta Corporation,Utilities,Independent Power Producers,TA.TO
+TCL.A,Transcontinental Inc.,Consumer Discretionary,Containers & Packaging,TCL-A.TO
+TFPM,Triple Flag Precious Metals Corp.,Materials,Metals & Mining,TFPM.TO
+TSU,Trisura Group Ltd.,Financials,Insurance,TSU.TO
+VET,Vermilion Energy Inc.,Energy,Oil & Gas Exploration and Production,VET.TO
+VITL.UN,Vital Infrastructure Property Trust.,Real Estate,REITs,VITL-UN.TO
+VZLA,Vizsla Silver Corp.,Materials,Metals & Mining,VZLA.TO
+WCN,Waste Connections Inc.,Industrials,Waste Management,WCN.TO
+WDO,Wesdome Gold Mines Ltd.,Materials,Metals & Mining,WDO.TO
+WFG,West Fraser Timber Co. Ltd.,Materials,Forestry,WFG.TO
+WPM,Wheaton Precious Metals Corp.,Materials,Metals & Mining,WPM.TO
+WCP,Whitecap Resources Inc.,Energy,Oil & Gas Exploration and Production,WCP.TO
+WPK,Winpak Ltd.,Consumer Discretionary,Containers & Packaging,WPK.TO
+WSP,WSP Global Inc.,Industrials,Construction & Engineering,WSP.TO
+,,,,NAN.TO
