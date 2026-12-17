@@ -14,3 +14,10 @@ D007,NBLY,2023-10-02,2023-03-25,2023-06-08,CAD,749.1,54.7,49.7,9.0,21.5,19.3,229
 D008,DNTL,2025-09-25,2024-12-31,2025-03-21,CAD,1545.1,,194.2,,26.8,,,,79.5,189.6,8.27,,,,https://www.businesswire.com/news/home/20250321552127/en/Dentalcorp-Reports-Fourth-Quarter-and-Full-Year-2024-Results-Declares-Inaugural-Dividend
 D009,GDI,2025-12-22,2024-12-31,2025-03-04,CAD,2555,124,136,20,39,77,383,57,14,23.5,29.28,,38.5,,https://uploads4.craft.co/uploads/unified_record/source/document/2136712/48a488e8d8a0d049.pdf
 EOF
+[ -n "$(tail -c1 data/deal_financials.csv)" ] && echo >> data/deal_financials.csv
+cat >> data/deal_financials.csv << 'EOF'
+D010,STEP,2025-09-24,2024-12-31,2025-03-11,CAD,955.0,160.6,146.1,94.3,10.4,41.4,56.7,27.7,4.4,72.0,4.26,,55.2,,https://www.businesswire.com/news/home/20250311391014/en/STEP-Energy-Services-Ltd.-Reports-Fourth-Quarter-and-Year-End-2024-Results
+D011,ISC,2025-09-05,2024-12-31,2025-03-17,CAD,247.4,78.4,71.2,8.3,2.8,60.1,167.6,7.1,21.0,18.5,32.90,,,,https://isc.gcs-web.com/static-files/04d68a5a-8d8d-4809-91f8-05f01d269c00
+D012,KSI,2026-05-08,2025-12-31,2026-02-25,CAD,63.3,,,,,,,,48.7,100.0,4.64,,,,https://investors.kneat.com/news-releases/news-release-details/kneat-achieves-record-revenue-fourth-quarter-and-full-year-2025
+D013,ACI,2019-10-18,2018-12-31,,CAD,,,,,,,,,,30.0,25.57,,,,https://www.investpsp.com/en/news/altagas-canada-inc-to-be-acquired-by-psp-investmemts-and-atrf-in-a-1-7-billion-transaction
+EOF
