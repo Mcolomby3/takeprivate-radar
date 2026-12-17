@@ -124,7 +124,7 @@ function viewRadar() {
       <p class="credit-line">Credit today: high-yield debt costs <strong>${pct(cr.hy_yield, 1)}</strong>, a spread of <strong>${(cr.hy_oas * 100).toFixed(2)}%</strong> over treasuries. The model treats that as <strong>${esc(m.regimes[cr.regime].label.toLowerCase())}</strong>.</p>
     </div>
     <div class="radar-wrap">
-      ${slot((w) => radar(S.ranked.map((c) => ({ ticker: c.ticker, name: c.name, short: c.short, sector: w < 560 ? (SHORT_SECTOR[c.sector] || c.sector) : c.sector, score: c.score, rank: c.rank, best_buyer: c.best_buyer, ev_cad_m: c.ev_cad_m })), { size: Math.min(w, 720), labelTop: w < 560 ? 0 : 5, margin: w < 560 ? 62 : 92, compact: w < 560 }))}
+      ${slot((w) => radar(S.ranked.map((c) => ({ ticker: c.ticker, name: c.name, short: c.short, sector: w < 480 ? (SHORT_SECTOR[c.sector] || c.sector) : c.sector, score: c.score, rank: c.rank, best_buyer: c.best_buyer, ev_cad_m: c.ev_cad_m })), { size: Math.min(w, 720), labelTop: w < 480 ? 0 : 5, margin: w < 480 ? 62 : 92, compact: w < 480 }))}
       <div class="radar-legend"><span>Closer to the centre means a higher score. Colour shows the best-fit buyer; size shows enterprise value.</span></div>
       <div class="radar-legend">${["PE", "Pension", "Infrastructure"].map((b) => `<span class="key">${swatch(b)}${BUYER_LABEL[b]}</span>`).join("")}</div>
     </div>
@@ -174,7 +174,7 @@ function renderRows() {
     <td>${esc(c.sector)}</td>
     <td class="num">${scoreStack(c)}</td>
     <td class="num">${c.req_growth_pe >= 0.6 ? "over 60%" : pct(c.req_growth_pe, 1)}</td>
-    <td class="num" data-tip="${esc(`Best-fit buyer: ${BUYER_LABEL[c.best_buyer]}`)}">${swatch(c.best_buyer)} ${ok(c.headroom_best) ? (c.headroom_best >= 0 ? "+" : "") + pct(c.headroom_best) : "–"}</td>
+    <td class="num" data-tip="${esc(`Best-fit buyer: ${BUYER_LABEL[c.best_buyer]}`)}">${swatch(c.best_buyer)} ${ok(c.headroom_best) ? (c.headroom_best >= 0 ? "+" : "") + pct(c.headroom_best) : `<span data-tip="No price clears any realistic buyer's target return">none</span>`}</td>
     <td class="num">${pct(c.p_breach)}</td>
     <td class="num">${mult(c.ev_ebitda)}</td>
     <td class="num">${bigM(c.ev_cad_m)}</td></tr>`).join("");
