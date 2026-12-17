@@ -10,7 +10,7 @@ The radar scores every non-financial company in the S&P/TSX Composite on the sam
 
 - **Radar and ranking**: every ranked company scored 0 to 100, with the EBITDA growth a PE buyer would need at a typical premium, how far above today's price the best-fit buyer could go, and how often the debt breaks a covenant in a Monte Carlo simulation.
 - **Company pages**: a live LBO you can change (buyer type, premium, growth, credit conditions, exit multiple), a 10,000-path Monte Carlo of the equity IRR, and a comparison with past targets.
-- **Deal database**: 31 Canadian take-privates (including one that failed at the vote and one pending) with terms from the deal documents and the target's last annual report before the news broke.
+- **Deal database**: 31 Canadian take-privates (including one called off before the vote and one pending) with terms from the deal documents and the target's last annual report before the news broke.
 - **Findings**: what the deals show, including the growth buyers had to underwrite, reported vs adjusted EBITDA multiples, premiums, pre-signing run-ups and an approximate backtest.
 - **Method**: every assumption, data rule and limitation.
 
